@@ -1,0 +1,105 @@
+WIRELESS BATTERY STATUS
+SOFTWARE LICENSE TERMS
+
+Copyright (c) 2026 oz3R. All rights reserved.
+
+These license terms ("Terms") are an agreement between you and oz3R, the
+publisher of Wireless Battery Status (the "Software"). They apply to the
+Software, its updates and its documentation. By installing or using the
+Software, you accept these Terms. If you do not accept them, do not install
+or use the Software.
+
+1. OWNERSHIP
+
+The Software, including its code, design, icons, images, texts and
+documentation, is owned by oz3R and is protected by copyright and other
+intellectual property laws and international treaties. All rights are
+reserved. The Software is licensed, not sold. No rights are granted to you
+other than those expressly stated in these Terms.
+
+2. MICROSOFT STORE
+
+The Software is distributed through the Microsoft Store. The Microsoft
+Standard Application License Terms also apply to the Software. These Terms
+add to them. These Terms are between you and oz3R only. oz3R, not Microsoft,
+is responsible for the Software and its support.
+
+3. LICENSE GRANT
+
+The Software is free of charge. Subject to these Terms, oz3R grants you a
+personal, non-exclusive, non-transferable license to install and use the
+Software on Windows devices that you own or control, for personal or
+business use.
+
+4. RESTRICTIONS
+
+You may not:
+
+  a. copy, publish, distribute, sell, rent, lend or sublicense the Software,
+     or offer it for download; share the link to its Microsoft Store page
+     instead;
+  b. modify, translate or adapt the Software, or create derivative works of
+     it;
+  c. reverse engineer, decompile or disassemble the Software, except where
+     applicable law permits this despite this limitation;
+  d. remove, change or hide any copyright notice, trademark or these Terms;
+  e. use the Software in a way that breaks any law.
+
+5. EARLIER VERSIONS
+
+Versions 1.0.2 and earlier were published under the GNU General Public
+License v3.0. Copies of those versions that you already received remain
+available to you under that license. These Terms apply to every version
+released after 1.0.2.
+
+6. THIRD-PARTY COMPONENTS
+
+The Software includes open-source components. Each is used under its own
+license, listed in THIRD-PARTY-NOTICES.txt. Those licenses apply to those
+components only and do not change these Terms.
+
+7. PRIVACY
+
+The Software keeps diagnostic data on your device as described in the
+privacy policy:
+https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/PRIVACY.md
+
+8. UPDATES AND CHANGES TO THESE TERMS
+
+Updates are delivered through the Microsoft Store. An update may come with
+new license terms. The Software shows them before you continue to use it.
+
+9. NO WARRANTY
+
+The Software is provided "as is", without warranty of any kind, express or
+implied, including the warranties of merchantability, fitness for a
+particular purpose and non-infringement. Battery levels are reported by the
+devices and may be incomplete or inaccurate.
+
+10. LIMITATION OF LIABILITY
+
+To the extent permitted by law, oz3R is not liable for any direct,
+indirect, incidental, special or consequential damages, or loss of data or
+profits, arising from the use of or inability to use the Software, even if
+oz3R was told such damages were possible.
+
+11. YOUR RIGHTS AS A CONSUMER
+
+You may have rights under the laws of your country that these Terms cannot
+change. These Terms do not limit those rights.
+
+12. TERMINATION
+
+This license ends automatically if you do not follow these Terms. When it
+ends, you must stop using the Software and uninstall it.
+
+13. ENTIRE AGREEMENT
+
+These Terms, together with the privacy policy and the Microsoft Standard
+Application License Terms, are the entire agreement for the Software. If a
+part of these Terms cannot be enforced, the rest stays in effect.
+
+14. CONTACT
+
+Questions about these Terms:
+https://github.com/EnesOZR/WirelessBatteryStatus/issues

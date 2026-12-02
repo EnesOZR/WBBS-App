@@ -1,0 +1,52 @@
+name: Device support request
+description: Ask for a wireless device that doesn't show its battery level yet
+title: "Device support: "
+labels: ["device support"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping add more devices. The device report below contains only device IDs and product names; Bluetooth addresses are masked.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Brand and model
+      placeholder: Logitech G Pro X Superlight 2
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - USB wireless receiver (dongle)
+        - Bluetooth
+        - USB cable
+    validations:
+      required: true
+  - type: dropdown
+    id: windows-shows
+    attributes:
+      label: Does Windows show the battery level under Settings › Bluetooth & devices?
+      options:
+        - "Yes"
+        - "No"
+        - Not a Bluetooth device
+    validations:
+      required: true
+  - type: textarea
+    id: dump
+    attributes:
+      label: Device report
+      description: |
+        With the device connected and turned on, open Device Manager, find the device (or its USB receiver), open Properties › Details › Hardware Ids, and paste the values here.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: vendor-software
+    attributes:
+      label: Vendor software
+      description: Which app normally shows the battery level for this device, if any?
+      placeholder: Logitech G HUB

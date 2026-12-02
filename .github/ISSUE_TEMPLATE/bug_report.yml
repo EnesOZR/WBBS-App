@@ -1,0 +1,45 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect the headset
+        2. ...
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings › Apps › Installed apps › Wireless Battery Status › Advanced options › Version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: crash
+    attributes:
+      label: Crash report (optional)
+      description: |
+        If the app crashed, attach the newest file from `%LOCALAPPDATA%\Packages\oz3R.WirelessBatteryStatus_t0fkjhhh5ff5a\LocalCache\Local\Wireless Battery Status\crashes\`. It contains no personal data.
+  - type: textarea
+    id: dump
+    attributes:
+      label: Device report (optional)
+      description: For device problems, the device model, how it connects (USB receiver, cable or Bluetooth), and its hardware IDs from Device Manager › the device › Properties › Details › Hardware Ids.
+      render: text

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Wireless Battery Status" width="880">
+  <img src="docs/banner.png" alt="Wireless Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
 </p>
 
 <p align="center">
@@ -26,26 +26,11 @@
 
 ---
 
-## Why Wireless Battery Status
-
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <h3>🪶 Lightweight</h3>
-      About 4 MB of memory and well below 0.1% CPU. Under 1 MB, with no background service.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🔒 Private</h3>
-      Your data stays on your PC. Device details are kept only to improve device support, and you can turn this off. The app doesn't connect to the internet.
-    </td>
-    <td width="33%" valign="top">
-      <h3>🛡️ Safe</h3>
-      Installed and updated by the Microsoft Store. No administrator rights needed. Free to use.
-    </td>
-  </tr>
-</table>
-
 ## Screenshots
+
+<p align="center">
+  <img src="docs/store-overview.png" alt="Headset, mouse, keyboard and game controller battery levels shown on the Windows taskbar." width="880">
+</p>
 
 <p align="center">
   <img src="docs/store-taskbar.png" alt="The Wireless Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">

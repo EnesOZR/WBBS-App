@@ -96,6 +96,7 @@ The files are kept in the app's private storage and are removed when you uninsta
 | `inventory.json` | Hardware profile: CPU, graphics cards, RAM size, mainboard model, displays, Windows version and languages, app language, the battery devices it recognises (brand, model, USB IDs, how often reading worked or failed), peripherals, and devices it cannot read yet (brand, model, USB IDs, type). Entries unseen for 180 days are removed |
 | `crashes\crash-*.json` | One report per crash: what happened and where, app version, uptime and a short hardware summary (up to 20 reports) |
 | `error.log` | Short log of recoverable problems (up to 256 KB) |
+| `statistics.json` | Only while anonymous statistics are on: the random statistics ID and the counts not sent yet |
 
 </details>
 
@@ -113,7 +114,7 @@ The app shows a Bluetooth device when Windows itself reports its battery level, 
 <summary><b>Does it slow down my PC or games?</b></summary>
 <br>
 
-No. It uses about 4 MB of memory and about 30 ms of CPU time every two minutes. Devices are read once a minute, and right away when one connects.
+No. It runs in the background with little memory and processor use. Devices are read once a minute, and right away when one connects.
 
 </details>
 

@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4">
-  <img alt="Size under 1 MB" src="https://img.shields.io/badge/size-under%201%20MB-64748b">
+  <img alt="Size under 2 MB" src="https://img.shields.io/badge/size-under%202%20MB-64748b">
   <img alt="Free" src="https://img.shields.io/badge/price-free-64748b">
 </p>
 

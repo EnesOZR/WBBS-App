@@ -78,9 +78,11 @@ Found a security problem? Please report it privately, as described in [SECURITY.
 
 ## Privacy
 
-Wireless Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. This version uploads nothing. Automatic sending is part of the diagnostics setting but switched off; if a later version turns it on, the [privacy policy](PRIVACY.md) and the release notes will say so first. To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings** in the menu: the saved data is deleted at once and will never be sent.
+Wireless Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. These files are never uploaded. To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings** in the menu: the saved data is deleted at once.
 
-It does **not** collect your user name, computer name, serial numbers, MAC or Bluetooth addresses, or file paths. Read the full [privacy policy](PRIVACY.md).
+**Anonymous statistics are optional.** The first-run dialog shows a box for them, ticked by default; clear it if you do not want them. While **Share anonymous statistics** is on (**Settings** in the menu), the app sends a short daily summary of app usage and device compatibility to the developer's Google Firebase project. Turning it off stops sending at once and deletes the random ID; turning it on again starts with a new one.
+
+It does **not** collect your user name, computer name, Bluetooth device names, serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. Read the full [privacy policy](PRIVACY.md).
 
 <details>
 <summary>What is stored</summary>

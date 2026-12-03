@@ -58,10 +58,21 @@ The Software includes open-source components. Each is used under its own
 license, listed in THIRD-PARTY-NOTICES.txt. Those licenses apply to those
 components only and do not change these Terms.
 
-7. PRIVACY
+7. PRIVACY AND DATA
 
-The Software keeps diagnostic data on your device as described in the
-privacy policy:
+The Software keeps diagnostic data on your device. It never uploads these
+files.
+
+Anonymous usage and device compatibility statistics are optional. The
+first-run dialog shows a separate box for them, ticked by default. If you
+clear it before accepting, nothing is sent. You can accept these Terms with
+the box cleared, and you can turn the statistics on or off at any time in
+the Software's menu. Turning them off stops sending at once.
+
+While they are on, the statistics are sent once a day to oz3R, with Google
+LLC (Google Analytics for Firebase and Cloud Firestore) processing them as
+oz3R's service provider. What is sent, why, where, for how long and your
+rights are described in the privacy policy, which is part of these Terms:
 https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/PRIVACY.md
 
 8. UPDATES AND CHANGES TO THESE TERMS

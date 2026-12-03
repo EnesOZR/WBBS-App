@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.0.3
+
+### Devices
+- Battery reading for more wireless headsets, mice and keyboards
+- Each device is read on its own, so a device that stops responding no longer delays the others
+- A new "charging" state without a level no longer brings back an old percentage
+
+### Menu
+- Redesigned tray menu with device icons and a Settings submenu
+- **Settings** opens and closes with a click instead of on hover
+- The menu windows have rounded corners on Windows 10 too, with a small gap between a menu and its submenu
+- New languages: Chinese (Traditional) and Portuguese (Portugal), 22 in total
+
+### Taskbar indicator
+- No longer covers app buttons, the Windows 11 taskbar overflow button or the Windows 10 weather and news button
+- When there is not enough room, devices are shown in two rows; with even less room they scroll from left to right, so every device stays visible
+- After a resolution or scaling change it hides at once and comes back a few seconds later, instead of jumping back and forth
+
+### Updates
+- When a new version is available in the Microsoft Store, the menu shows only the update notice, with a link to the release notes: **Update** installs it in the app (if that is not possible, for example without an internet connection, the Store page opens), **Later** brings the usual menu back until the next start
+
+### Privacy and statistics
+- Optional anonymous usage and device compatibility statistics: a box in the first-run dialog, ticked by default, can be turned off in **Settings**, with a random ID that is replaced when statistics are turned off and on again. Local diagnostic files are never sent
+
+### Look and license
+- New app icon on the taskbar, in the tray, in the Start menu and on the Store tiles
+- License terms are shown at first start; versions after 1.0.2 are not open source
+
+### Fixes
+- Windows now restarts the app after a crash or a hang (the earlier setting turned this off by mistake)
+- Lines left inside the menu after changing the language
+- A cut-off text in the update notice
+- Other bug fixes
+
 ## 1.0.2
 
 - Logitech wireless mice, keyboards and headsets (Unifying, Lightspeed and Bolt receivers, cable and Bluetooth)

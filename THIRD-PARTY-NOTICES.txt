@@ -91,6 +91,10 @@ typenum
   License: MIT OR Apache-2.0
   Copyright (c) 2014 Paho Lurie-Gregg
 
+windows, windows-core, windows-result, and windows-strings (Store build)
+  License: MIT OR Apache-2.0
+  Copyright (c) Microsoft Corporation
+
 windows-sys
   License: MIT OR Apache-2.0
   Copyright (c) Microsoft Corporation

@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.0.4
+
+### Name and menu
+- Renamed the app to **Wireless & Bluetooth Battery Status** (existing settings and Microsoft Store updates carry over automatically).
+- Grouped privacy and diagnostics options into a dedicated **Settings › Data** submenu.
+- All submenus now open and close with a click instead of on hover; long menu items scroll smoothly from left to right; the Language submenu displays all 22 languages in full.
+
+### Devices
+- Fixed wireless Razer peripheral detection alongside Razer Synapse 4, including **Razer Basilisk V4 Pro**, **Razer Mouse Dock V2 Pro**, and **Razer BlackShark V3 Pro**.
+- New wireless mice: ATK / VXE, Kysona, Pulsar, Redragon, Attack Shark, Glorious, LAMZU, G-Wolves, Hitscan, WLMouse, VAXEE, Endgame Gear, ZOWIE and Finalmouse.
+- New wireless headsets: ASTRO A50 / A20, Turtle Beach Stealth 700 Gen 3, Audeze Maxwell and Poly headsets on the BT600 adapter.
+- More HyperX, Razer, Corsair, SteelSeries, ASUS, Logitech and Jabra models.
+
+### Taskbar indicator
+- Choose which displays show the indicator (**Settings › Displays**).
+- Levels appear sooner: a slow device no longer holds back the others.
+- Device and charging icons stay steady when a device misses one reading.
+- The tooltip shows the running time and uses the app's light or dark colours.
+
+### Privacy, security and optional statistics
+- Local inventory and telemetry state files are now protected with Windows DPAPI.
+- Device health reports distinguish supported models, fresh battery percentages, battery steps, charging states and failures with unknown power state, and strip owner names from Bluetooth model names across languages.
+- Anonymous screen groups report whether the taskbar indicator fit, was misplaced or could not be verified.
+- Optional statistics include an anonymous active-usage heartbeat and weekly compatibility summaries; optional daily diagnostic summaries (under **Settings › Data**) report bounded read counters, taskbar placement outcomes and scrubbed crash sites. Individual support reports still require preview and confirmation.
+
 ## 1.0.3
 
 ### Devices

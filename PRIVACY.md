@@ -1,33 +1,38 @@
 # Privacy Policy
 
-**Wireless Battery Status**, published by oz3R
-Effective date: 3 December 2026
+**Wireless & Bluetooth Battery Status**, published by oz3R
+Applies to releases from version 1.0.3 onward (updated for version 1.0.4).
 
 ## Summary
 
-- Wireless Battery Status does not collect, sell or share personal data.
-- It keeps a small amount of technical data on your PC, to diagnose problems and to add support for more devices. These files are never uploaded.
-- **Anonymous statistics are optional.** The first-run dialog shows a box for them that is ticked by default; clear it before accepting if you do not want them. While they are on, the app sends a short daily summary of app usage and device compatibility (section 5). You can turn them off at any time.
-- The app has no account, no advertising and no tracking across apps or websites.
+- Wireless & Bluetooth Battery Status does not collect, sell or share personal data.
+- It keeps a small amount of technical data on your PC, to diagnose problems and to add support for more devices. These files are never uploaded. Sensitive local state files are protected with the Windows Data Protection API (DPAPI) for your Windows user account.
+- **Anonymous statistics are optional.** The separate box is selected by default; clear it before accepting to share nothing. When ticked, the app shares device health records (device model, read outcome and level trend, never the battery percentage), short technical descriptions of device interfaces, weekly compatibility and taskbar summaries, and a periodic anonymous active-usage ping (`app_online` to Google Analytics, containing only a random anonymous ID and app version). Device health is sent when a device is first seen or its state changes, and otherwise at most once a week. Old records are deleted after a fixed period (section 5). You can change sharing in **Settings › Data**.
+- **Support requests are a separate choice.** Choose a device in the menu, pick the problems, press **Send** and confirm with **Yes, send**. **Show report** opens the full report before you confirm (section 5, "Device diagnostic report"). It works with the statistics turned off.
+- The app has no user account, no sign-in, no advertising and no tracking across apps or websites. To send anything to Firebase it uses an anonymous technical account: a random ID with no name, email or password (section 5).
 - You can turn diagnostic data off at any time; the saved files are then deleted at once.
+- **Diagnostic summaries have a separate opt-in in Settings › Data.** With local diagnostics enabled, you can choose to send a bounded numeric summary to a separate Cloud Firestore project (`wbbs-log`). Turning this off removes pending summaries and that project's local anonymous credentials.
 
 ## 1. Data stored on your PC
 
-The app keeps these files in its own private app storage, which Windows removes when you uninstall the app. (Versions 1.0.2 and earlier, downloaded from GitHub, used `%LOCALAPPDATA%\Wireless Battery Status\`.)
+The app keeps these files in its own private app storage, which Windows removes when you uninstall the app. (Versions 1.0.2 and earlier, downloaded from GitHub, used `%LOCALAPPDATA%\Wireless Battery Status\`.) Starting with version 1.0.4, `inventory.json`, `weekly-statistics.json`, `device-health.json`, `support-account.json` and `diagnostics-delivery.json` are encrypted on disk with the Windows Data Protection API (DPAPI) for the current Windows user.
 
 | File | Contents | Purpose |
 |---|---|---|
 | `settings.ini` | Your settings: language, theme, low battery level, hidden devices, names you give your devices, taskbar indicator, startup, diagnostics and statistics on or off, and the version of the license terms you accepted | To remember your choices |
 | `inventory.json` | Hardware and software profile (see section 2) | To diagnose problems and add device support |
-| `crashes\crash-*.json` | What went wrong and where in the app, app version, running time and a short hardware summary. Up to 20 reports | To fix crashes |
-| `error.log` | Short notes about recoverable problems. Up to 256 KB | To fix problems |
-| `statistics.json` | Only while anonymous statistics are on: the random statistics ID and the counts of the current day that are not sent yet (section 5) | To add counts up before sending them once a day |
+| `crashes\crash-*.json` | What went wrong and where in the app, app version, running time and a short summary of Windows, displays and language. Up to 20 reports | To fix crashes |
+| `error.log` | Short notes about recoverable problems while local diagnostics are enabled. Up to 256 KB | To fix problems |
+| `weekly-statistics.json` | Weekly counts, pending reports and the anonymous Firebase account used to send them | To deliver one report per completed week |
+| `device-health.json` | Device observations, read outcomes and pending health updates while sharing is enabled | To distinguish changes over time, retry delivery and avoid duplicate reports |
+| `support-account.json` | Separate anonymous account and sign-in token saved after a confirmed support request | To count one vote per installation for each issue on a device model |
+| `diagnostics-delivery.json` | Pending numeric diagnostic summary, last delivered UTC day and separate anonymous Firebase account credentials | To retry delivery and limit summaries to one per UTC day |
 
 ## 2. Diagnostic data on your PC
 
 `inventory.json` contains:
 
-- **Computer:** processor model and core count, graphics card model and memory, RAM size, mainboard and PC model, display resolution, refresh rate and scaling.
+- **Displays:** resolution, refresh rate and scaling. From version 1.0.4 the processor, graphics card, memory size, mainboard and PC model are no longer recorded.
 - **Windows:** edition, version and build; display language, region format and keyboard layouts.
 - **App:** version, distribution channel (Microsoft Store, or GitHub for earlier versions), selected language, first start time and number of starts.
 - **Supported devices:** for each wireless device the app recognises, its name, type, brand, USB vendor and product ID, the method used to read it, how many readings gave a battery level and how many did not, whether charging or a full charge was ever reported, and the first and last time it was seen.
@@ -43,60 +48,75 @@ Entries not seen for 180 days are deleted automatically. The list of unsupported
 The app does **not** collect, store or send:
 
 - your name, user name, computer name or email address
-- names of Bluetooth devices (you or Windows may have set them) or names you give your devices
+- names of Bluetooth devices (you or Windows may have set them) or names you give your devices. Device health records and diagnostic reports may contain the model name a device reports for itself (section 5)
 - serial numbers, hardware IDs (HWID) or other identifiers that point to one specific device or PC
 - MAC or Bluetooth addresses
+- battery percentages in device health records or automatic technical samples (they hold only the read outcome and whether the level is rising, falling or stable)
 - your location
 - file and folder paths (paths in crash reports are masked)
-- raw data exchanged with your devices
+- raw data exchanged with your devices (the one exception is a device diagnostic report that you request and send yourself; section 5 lists what it holds)
 - the contents of your files, what you type, your browsing or anything else you do on your PC
 
 ## 4. Your choices
 
-- **Turn diagnostics off:** open the menu from the tray icon and clear **Save diagnostics on this PC** under **Settings**. The app deletes `inventory.json` and all crash reports at once and stops writing them. Turn it on again from the same menu.
-- **Anonymous statistics:** chosen with the box in the first-run dialog (ticked by default) and changed at any time with **Share anonymous statistics** under **Settings** in the tray menu. Clearing it stops sending at once and deletes `statistics.json` with the counts not yet sent.
-- **New statistics ID:** turning **Share anonymous statistics** off deletes the random ID with the counts not yet sent; turning it on again creates a new ID. Data sent later cannot be linked to data sent before.
+- **Turn diagnostics off:** clear **Save diagnostics on this PC** under **Settings › Data**. The app removes the local inventory, crash reports and `error.log`, and stops writing these files. Turn it on again from the same menu.
+- **Anonymous statistics:** the separate box is selected by default, also when an update shows changed terms again. Clear it before accepting to decline sharing. Use the statistics option under **Settings › Data** to change your choice later. Turning it off stops all Firestore statistics and Google Analytics active-usage pings at once, and removes pending automatic reports and the local statistics credentials. Uninstalling stops future reports.
+- **Device diagnostic report:** nothing is sent unless you choose **Settings › Request support for a device**, pick a device and a problem, press **Send** and confirm with **Yes, send**. **No**, **Cancel**, Esc or closing the window sends nothing.
 - **Delete everything on your PC:** uninstall the app in **Settings › Apps**. Windows removes all of its data. For versions 1.0.2 and earlier downloaded from GitHub, run `WirelessBatteryStatus.exe --uninstall`, or delete the folder `%LOCALAPPDATA%\Wireless Battery Status\`.
 
 ## 5. Anonymous statistics (optional)
 
-**You choose before anything is sent.** The first-run dialog shows a box for the statistics, ticked by default. If you clear it before accepting, nothing is sent.
+**Purpose.** Weekly reports help the developer compare device compatibility between releases and identify display configurations where the taskbar indicator does not fit or cannot be verified. Device health records show which device models the app reads reliably, and technical samples give the details needed to add support for more devices.
 
-**Why:** to see which device models work, which readers fail or time out, which devices people want supported next, and whether the app runs reliably and light on resources.
+**Device health.** With sharing enabled, the app sends a short health record for each battery device it detects. A record is sent when a device is first seen or its state changes, and otherwise at most once a week, so it can arrive before the first weekly report. It contains:
 
-**How:** the app adds counts up on your PC during one day (UTC). After the day ends it sends a short summary of that day to Google Analytics; once a week it sends the detailed report of the past days to Cloud Firestore. It does not send anything per battery reading. If sending fails, it tries again at most once an hour; counts older than 14 days are dropped.
+- the device model identifier: the public USB or Bluetooth vendor and product ID, or, when there is none, a hash of the name the device reports for itself; for a device the app does not know, also the model name the device reports for itself (for example "Soundcore K20i"), with personal parts such as an owner's possessive name removed across supported languages
+- the device type, connection and transport (wired, dongle or Bluetooth), and which reader the app used
+- the read outcome (readable, asleep, uncertain, failing or unreadable), the charging state, whether the level is rising, falling or stable, and an error category. The battery percentage is never included
+- which battery fields the device's HID report descriptor declares
+- the day the device was last seen (the day only, no time), how many days this week it was seen, readable and failing, the number of failures and the day of the last failure
+- the app version, the app version the device was first seen with, and the build channel
 
-**What is sent:**
+The records are stored under the anonymous statistics account, so each model is counted once per installation. Reconnecting does not count the installation again. A reinstallation can create a new account and a new count. Counts describe participating installations, not individual people or physical units.
 
-- **App and system:** app version, Windows build number, app language, and a random statistics ID. The ID is created from the system's random number generator, not from your hardware, and you can replace it (section 4).
-- **Usage:** number of app starts and crashes that day; the app's own processor use (average and highest, in percent) and memory use (average and highest, in MB), measured once an hour.
-- **Devices the app reads**, for each model: brand, device type, USB vendor and product ID, the model name stored in the device's firmware (not for Bluetooth devices), the reader and protocol used, connection type (USB cable or receiver, Bluetooth, or Xbox controller interface), the HID interfaces used (interface number, usage page and usage), how many reads gave a battery level or a charging state, how many failed, timeouts and standard error codes, and average and 95th-percentile response time.
-- **Devices not supported yet:** brand, device type, USB vendor and product ID, the model name stored in the device's firmware (none for Bluetooth devices), connection type and HID interfaces. Only peripherals in the app's scope (mice, keyboards, headsets, controllers and similar) are included, never a full list of your hardware.
+**Technical samples.** For each device model and app version, up to 5 installations send one technical sample: the device's HID interface codes and report sizes (up to 8 interfaces), the battery hint, the transport and the declared battery fields. Automatic samples contain no raw device replies, feature report contents or input reports.
 
-Nothing from section 3 is ever sent, and neither are the files in section 2.
+**Report contents.** The app sends the app version, device types and model-level identifiers where available, connection and reader categories, counts of battery and charging outcomes, and limited HID interface codes and report sizes for support candidates or devices with problems. It also sends grouped counts by number of monitors, primary or secondary display, width and scaling range, orientation, taskbar edge and thickness range, visible device count and placement outcome. The app does not attach monitor identifiers, exact coordinates or screenshots. The weekly report contains no raw device replies.
 
-**Where:** the data goes to the developer's Google Firebase project:
+The weekly report also counts crashes, reader failures and restarts, and support report delivery failures by fixed category. Windows settings, crash text, file paths and the contents of local log files are excluded.
 
-- **Google Analytics for Firebase** receives the daily usage summary and one short event per device, for statistics. Event-level data is kept for 2 months; Google Analytics keeps its aggregated reports.
-- **Cloud Firestore** receives the detailed report once a week, one record per statistics ID and week. Records are grouped by month; the developer deletes each month's records once they are 6 months old, so no record is kept longer than 7 months. Records can only be created; the app cannot read, change or list them.
+**Active-usage heartbeat.** While anonymous statistics are enabled, the app sends a minimal `app_online` event to Google Analytics (Measurement Protocol) every 10 minutes while running and online. It contains only a random anonymous installation ID and the app version (never device names, battery levels, hardware IDs or personal information). This lets the developer see approximate active installations per version. Turning statistics off stops these requests immediately.
 
-Google processes this data as a service provider for the developer; see [How Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites) and the [Firebase privacy information](https://firebase.google.com/support/privacy). As with any internet connection, Google's servers see your IP address; Google Analytics may use it to derive an approximate location such as the country. The app does not add your IP address or location to the data.
+**Delivery and retention.** The app aggregates on the PC and sends one report per completed UTC week to Cloud Firestore (`wbbs-db`) with an anonymous Firebase account. The account has no name, email or password. Failed sends are retried at most hourly while the app runs, for up to 14 days after the week ends. New reports and support reports are kept for the current and previous two calendar months. Device health records are removed when the device has not been seen for 90 days, and technical samples older than the two most recent app versions are deleted. The developer removes older records from Firestore and the local analysis copy. If you turn sharing off or uninstall the app, data already sent stays until these periods remove it; it cannot be linked to a person. Earlier releases may still send their own Firestore and Google Analytics records under their existing policy.
 
-**Who can see it:** only the developer, oz3R, through the Firebase console. The data is never sold, never used for advertising and never combined with other data to identify you. The app sends only the statistics above; it has no website or other app whose Google Analytics data these could be linked with.
+**Your access and choices.** The developer, oz3R, reads reports using authorized access for compatibility work. You can decline weekly sharing and still send a support request by confirming it with **Yes, send**. The app can check whether an example exists and whether this installation already voted. Detailed report contents require authorized developer access.
 
-**Your choice:** nothing is sent before you have seen the first-run dialog. It has a separate box for the statistics, ticked by default, which names what is sent and to whom and links to this policy. Clear it before accepting and nothing is sent; you can accept the license terms with the box cleared. You can change your choice at any time with **Share anonymous statistics** in the tray menu. Turning it off stops sending at once and deletes the counts not yet sent; it does not affect statistics sent before.
+**Device diagnostic report (only when you ask for it):** you can report a problem with a USB or Bluetooth device Windows knows, including a device that is currently offline. It is separate from the statistics and works with them turned off.
 
-**Legal basis:** your choice in the first-run dialog, which you can change at any time in the tray menu. The statistics are designed to contain no personal data; your choice covers them in any case, including the IP address Google's servers see when they are sent.
+- **How it works:** open the tray menu, then **Settings › Request support for a device**. Select a device and the problems you observe, press **Send** and confirm with **Yes, send**. **Show report** in the confirmation opens the full report first. For Bluetooth, the name the device reported for itself when it was paired is used as the model, never a name you or Windows gave it. If you pick **Wrong device name**, or the device reported no usable name, you enter the manufacturer's brand and model instead. The confirmed report counts one vote from this installation for each selected issue. The first report for a device model supplies an example, and later votes use that example. Each issue records its first and most recent vote time. A repeated submission from the same installation leaves that issue's count as it is. **No** returns to the problems without sending. **Cancel**, Esc or closing the window discards the request.
+- **What it contains:**
+  - App version, Windows build number, build channel and the day.
+  - The device type, connection and observed connection state, and the problems you picked. A USB report uses public vendor and product IDs and a product name Windows knows. A Bluetooth report uses the name the device reported for itself, or the brand and model you entered instead, and a grouping key derived from that text. Reports for Bluetooth or offline devices contain no raw HID readings.
+  - Its HID collections (up to 8): usage page, usage, report sizes and interface number.
+  - The device's report layout from Windows: for up to 8 collections and up to 64 fields each, the kind of field, report ID, usage page, usage, size in bits, count and value range.
+  - Up to 32 feature reports that the app read from the device with the standard Windows read request (`HidD_GetFeature`), the first 64 bytes of each. The app never writes anything to the device for this report, and it reads no input reports (no keys, no mouse movement).
+  - The last up to 20 battery reads of this device that the app made while it was running: result, response time and the first 32 bytes of the device's answer.
+  - The transport (wired, dongle or Bluetooth) and which battery fields the device's HID report descriptor declares.
+  - The random ID of the anonymous Firebase account. Each vote also records the app version.
+  - Only if anonymous statistics are on: a short one-way code derived from the anonymous statistics account (the first 16 hexadecimal characters of its SHA-256 hash). It lets the developer match the vote with this installation's device health records. The statistics account ID itself is not sent with the vote, and the code cannot be turned back into it.
+- **What it does not contain:** the statistics ID (with statistics on, only the one-way code above), any serial number or MAC address that the app adds (it adds none; a device's own answers in the report are shown as they are), file or device paths, input reports, Bluetooth addresses, Bluetooth names you or Windows set, and names you gave your devices. The report is cut to at most 64 KB. The device's own answers are included as they are; open **Show report** to read them before you confirm, and press **No** or **Cancel** if it contains something you do not want to send.
+- **Account:** support uses a separate anonymous Firebase account saved locally after the first send, regardless of the weekly statistics choice. This account lets the app avoid counting the same installation again.
 
-**Responsible party and service provider:** oz3R, the developer, decides what is collected and why. Google LLC (and Google Ireland Limited for users in the European Economic Area and Switzerland) processes the data on oz3R's behalf as a service provider, under the [Google Analytics terms](https://marketingplatform.google.com/about/analytics/terms/us/) and the [Firebase data processing terms](https://firebase.google.com/terms/data-processing-terms).
+Nothing from section 3 is ever sent, except as stated for the diagnostic report above, and neither are the files in section 2.
 
-**International transfer:** Google may process the data in countries other than yours, including the United States. Google protects such transfers with the safeguards in its data processing terms, such as the European Commission's Standard Contractual Clauses.
-
-**Your rights:** where data protection law applies to you, you can ask for access to, correction or deletion of data about you, object to or restrict its processing, and turn the statistics off at any time (section 4). Because the statistics contain no name, address or other identifier, oz3R cannot find them by person; turning statistics off (section 4) ends any link between you and data already sent. You can also complain to your data protection authority (in Türkiye, the Personal Data Protection Authority, KVKK).
+Google processes the data for the developer under the [Firebase data processing terms](https://firebase.google.com/terms/data-processing-terms). Google receives your IP address when your app connects. The app does not include your IP address or location in the report. For privacy questions or requests about your data, see the contact section below.
 
 ## 6. Network access
 
-- **Anonymous statistics:** only while you have them turned on, the app connects to `www.google-analytics.com` and `firestore.googleapis.com` over HTTPS, about once a day (section 5).
+**Optional diagnostic summaries.** The separate **Settings › Data** option sends up to one summary per UTC day to the developer's `wbbs-log` Cloud Firestore project. The summary contains application version, numeric Windows build, up to 20 device USB vendor/product IDs and cumulative read success/failure and charging-seen counters, up to 20 unsupported USB IDs, up to eight screen dimensions and scale values, the latest taskbar placement outcome and edge, the count of locally stored crash reports for the current app version, up to eight scrubbed crash sites (exception type and module offset or source location, with paths removed), and counts of fixed error categories in the last 100 local log lines. These are bounded observations and cumulative counters. They do not establish whether a silent device is faulty. Local files, raw log messages, device names, file paths and raw crash contents are excluded from this summary. Summary text is limited to 12,000 bytes. The application retries a pending report while running, retaining only today's summary. Turning sharing off stops new requests and removes its queue and anonymous account. An in-flight request may finish. Records are retained for 90 days and removed by the developer's maintenance process. This uses a separate anonymous technical account from statistics and support votes. Google processes these records through Firebase Authentication and Cloud Firestore. The developer reads them through authorized administrative access.
+
+- **Anonymous statistics:** while sharing is enabled, the app connects over HTTPS to Cloud Firestore (`wbbs-db`) and Firebase Authentication for device health records and technical samples (when a device is first seen, when its state changes, and otherwise at most once a week), weekly reports and delivery retries, and to `www.google-analytics.com` every 10 minutes for the anonymous `app_online` active-usage count.
+- **Device diagnostic report:** only when you confirm with **Yes, send** (section 5), once per report, the app connects to `identitytoolkit.googleapis.com` and `securetoken.googleapis.com` for the anonymous account and to `firestore.googleapis.com` to send the report. This also happens with the statistics turned off.
 - **Updates:** when the app starts, it asks Windows' Microsoft Store service whether a newer version is available, and shows a notice in the menu if so. If you choose to update, the Store downloads and installs it; otherwise the app opens its Store page. The request is made and handled by the Microsoft Store under Microsoft's privacy statement; the app adds no data of its own.
 - **Otherwise the app does not connect to the internet.**
 - **Versions 1.0.2 and earlier from GitHub:** these connected only to GitHub (`api.github.com`, `github.com` and GitHub's download servers) to check for new versions. Those requests contained no personal data. GitHub can see your IP address, as with any website; see the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
@@ -104,7 +124,7 @@ Google processes this data as a service provider for the developer; see [How Goo
 
 ## 7. Devices
 
-The app reads the battery level and charging state of your wireless devices. It sends only read-only requests to devices it supports, never changes their settings, and never sends commands to unknown devices.
+The app reads the battery level and charging state of your wireless devices. It sends only read-only requests to devices it supports, never changes their settings, and never sends commands to unknown devices. The one addition is the device diagnostic report that you request (section 5): for that device only, the app reads its report layout and feature reports with Windows' standard read request, and never writes to it.
 
 ## 8. Children
 
@@ -112,9 +132,9 @@ The app collects no personal data from anyone, including children.
 
 ## 9. Changes to this policy
 
-When this policy changes, the effective date above is updated and the new version is published at https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/PRIVACY.md. The app shows changed terms before you continue to use it.
+When this policy changes, the new version is published at https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/PRIVACY.md. The app shows changed terms before you continue to use it.
 
 ## 10. Contact
 
-- Questions about this policy: [open an issue](https://github.com/EnesOZR/WirelessBatteryStatus/issues). The statistics contain nothing that identifies you, so they cannot be looked up by person; to end any link to data sent before, turn statistics off (section 4).
+- Questions about this policy: [open an issue](https://github.com/EnesOZR/WirelessBatteryStatus/issues). The statistics contain nothing that identifies you, so they cannot be looked up by person; to end any link to data sent before, uninstall the app (section 4).
 - Security problems: report them privately as described in [SECURITY.md](https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/SECURITY.md).

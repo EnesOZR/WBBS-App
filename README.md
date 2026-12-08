@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Wireless Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
+  <img src="docs/banner.png" alt="Wireless & Bluetooth Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
 </p>
 
 <p align="center">
-  <b>The battery level of your wireless mouse, headset and controller, always visible on the Windows taskbar.</b>
+  <b>The battery level of your wireless and Bluetooth mouse, keyboard, headset and controller, always visible on the Windows taskbar.</b>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/store-taskbar.png" alt="The Wireless Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">
+  <img src="docs/store-taskbar.png" alt="The Wireless & Bluetooth Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">
 </p>
 
 <p align="center">
@@ -58,7 +58,7 @@
 
 ## Get started
 
-1. Install **Wireless Battery Status** from the [Microsoft Store](https://apps.microsoft.com/detail/9P5PXP9CDGP7).
+1. Install **Wireless & Bluetooth Battery Status** from the [Microsoft Store](https://apps.microsoft.com/detail/9P5PXP9CDGP7).
 2. On the first start, read and accept the license terms and the privacy policy.
 3. The battery levels appear next to the system tray. Point to or click a level for details. Click the app's tray icon to open the menu.
 
@@ -78,11 +78,11 @@ Found a security problem? Please report it privately, as described in [SECURITY.
 
 ## Privacy
 
-Wireless Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. These files are never uploaded. To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings** in the menu: the saved data is deleted at once.
+Wireless & Bluetooth Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. These files are never uploaded, and local inventory and telemetry state files are protected with the Windows Data Protection API (DPAPI). To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings › Data** in the menu: the saved data is deleted at once.
 
-**Anonymous statistics are optional.** The first-run dialog shows a box for them, ticked by default; clear it if you do not want them. While **Share anonymous statistics** is on (**Settings** in the menu), the app sends a short daily summary of app usage and device compatibility to the developer's Google Firebase project. Turning it off stops sending at once and deletes the random ID; turning it on again starts with a new one.
+**Anonymous statistics are optional.** The first-run box is selected by default; clear it to share nothing. When ticked, the app shares device models, battery-reading outcomes and level trends (never the battery percentage), short technical descriptions of device interfaces, weekly grouped display/taskbar summaries, and a periodic anonymous active-usage ping to Google Analytics. You can change sharing at any time in **Settings › Data**. Daily diagnostic summaries and manual device support reports are separate opt-in choices.
 
-It does **not** collect your user name, computer name, Bluetooth device names, serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. Read the full [privacy policy](PRIVACY.md).
+It does **not** collect your user name, computer name, Bluetooth device names you set, serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. Read the full [privacy policy](PRIVACY.md).
 
 <details>
 <summary>What is stored</summary>
@@ -93,10 +93,13 @@ The files are kept in the app's private storage and are removed when you uninsta
 | File | Contents |
 |---|---|
 | `settings.ini` | Your settings |
-| `inventory.json` | Hardware profile: CPU, graphics cards, RAM size, mainboard model, displays, Windows version and languages, app language, the battery devices it recognises (brand, model, USB IDs, how often reading worked or failed), peripherals, and devices it cannot read yet (brand, model, USB IDs, type). Entries unseen for 180 days are removed |
+| `inventory.json` | Displays, Windows version and languages, app language, recognised battery devices and their read counts, and basic information about other peripherals. Entries unseen for 180 days are removed |
 | `crashes\crash-*.json` | One report per crash: what happened and where, app version, uptime and a short hardware summary (up to 20 reports) |
 | `error.log` | Short log of recoverable problems (up to 256 KB) |
-| `statistics.json` | Only while anonymous statistics are on: the random statistics ID and the counts not sent yet |
+| `weekly-statistics.json` | Only with sharing enabled: pending weekly device and placement summaries and anonymous Firebase account credentials |
+| `device-health.json` | Only with sharing enabled: per-model battery read outcomes and pending health updates |
+| `support-account.json` | Only after a confirmed support report: separate anonymous account used to count one vote per installation |
+| `diagnostics-delivery.json` | Only with daily diagnostic summaries enabled: pending daily numeric summary and separate anonymous account credentials |
 
 </details>
 
@@ -145,6 +148,6 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Copyright © 2026 oz3R. All rights reserved.
 
-Wireless Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 <p align="center"><sub>Made by oz3R for Windows 10 and 11</sub></p>

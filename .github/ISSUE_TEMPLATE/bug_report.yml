@@ -20,8 +20,8 @@ body:
     id: version
     attributes:
       label: App version
-      description: Settings › Apps › Installed apps › Wireless Battery Status › Advanced options › Version
-      placeholder: 1.0.0
+      description: Settings › Apps › Installed apps › Wireless & Bluetooth Battery Status › Advanced options › Version
+      placeholder: 1.0.4
     validations:
       required: true
   - type: input

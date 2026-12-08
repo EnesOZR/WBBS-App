@@ -132,9 +132,9 @@ The app collects no personal data from anyone, including children.
 
 ## 9. Changes to this policy
 
-When this policy changes, the new version is published at https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/PRIVACY.md. The app shows changed terms before you continue to use it.
+When this policy changes, the new version is published at https://github.com/EnesOZR/WBBS-App/blob/main/PRIVACY.md. The app shows changed terms before you continue to use it.
 
 ## 10. Contact
 
-- Questions about this policy: [open an issue](https://github.com/EnesOZR/WirelessBatteryStatus/issues). The statistics contain nothing that identifies you, so they cannot be looked up by person; to end any link to data sent before, uninstall the app (section 4).
-- Security problems: report them privately as described in [SECURITY.md](https://github.com/EnesOZR/WirelessBatteryStatus/blob/main/SECURITY.md).
+- Questions about this policy: [open an issue](https://github.com/EnesOZR/WBBS-App/issues). The statistics contain nothing that identifies you, so they cannot be looked up by person; to end any link to data sent before, uninstall the app (section 4).
+- Security problems: report them privately as described in [SECURITY.md](https://github.com/EnesOZR/WBBS-App/blob/main/SECURITY.md).

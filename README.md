@@ -69,8 +69,8 @@
 
 Something not working, or a device not showing? Choose **Report a problem** in the menu, or open an issue here:
 
-- [Report a bug](https://github.com/EnesOZR/WirelessBatteryStatus/issues/new?template=bug_report.yml)
-- [Request support for a device](https://github.com/EnesOZR/WirelessBatteryStatus/issues/new?template=device_request.yml)
+- [Report a bug](https://github.com/EnesOZR/WBBS-App/issues/new?template=bug_report.yml)
+- [Request support for a device](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml)
 
 Only read-only requests are sent to devices. Unknown devices are never sent any commands.
 

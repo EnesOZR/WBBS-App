@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Wireless & Bluetooth Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
+  <img src="docs/images/banner.png" alt="Wireless & Bluetooth Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
 </p>
 
 <p align="center">
@@ -29,15 +29,15 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/store-overview.png" alt="Headset, mouse, keyboard and game controller battery levels shown on the Windows taskbar." width="880">
+  <img src="docs/images/store-overview.png" alt="Headset, mouse, keyboard and game controller battery levels shown on the Windows taskbar." width="880">
 </p>
 
 <p align="center">
-  <img src="docs/store-taskbar.png" alt="The Wireless & Bluetooth Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">
+  <img src="docs/images/store-taskbar.png" alt="The Wireless & Bluetooth Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">
 </p>
 
 <p align="center">
-  <img src="docs/store-settings.png" alt="The compact menu with Settings open: taskbar indicator, diagnostics, language, low battery alert and theme." width="880">
+  <img src="docs/images/store-settings.png" alt="The compact menu with Settings open: taskbar indicator, diagnostics, language, low battery alert and theme." width="880">
 </p>
 
 ## Features

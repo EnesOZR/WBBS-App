@@ -9,15 +9,16 @@
 
 ### Devices
 - Fixed wireless Razer peripheral detection alongside Razer Synapse 4, including **Razer Basilisk V4 Pro**, **Razer Mouse Dock V2 Pro**, and **Razer BlackShark V3 Pro**.
-- New wireless mice: ATK / VXE, Kysona, Pulsar, Redragon, Attack Shark, Glorious, LAMZU, G-Wolves, Hitscan, WLMouse, VAXEE, Endgame Gear, ZOWIE and Finalmouse.
+- New wireless mice: ATK / VXE, Kysona, Pulsar, Hator Pulsar 3 Wireless, Redragon, Attack Shark, Glorious, LAMZU, G-Wolves, Hitscan, WLMouse, VAXEE, Endgame Gear, ZOWIE and Finalmouse.
 - New wireless headsets: ASTRO A50 / A20, Turtle Beach Stealth 700 Gen 3, Audeze Maxwell and Poly headsets on the BT600 adapter.
-- More HyperX, Razer, Corsair, SteelSeries, ASUS, Logitech and Jabra models.
+- More HyperX, Razer, Corsair, SteelSeries, ASUS, Logitech (including PRO X3 SUPERSTRIKE wired) and Jabra models.
 
 ### Taskbar indicator
 - Choose which displays show the indicator (**Settings › Displays**).
 - Levels appear sooner: a slow device no longer holds back the others.
 - Device and charging icons stay steady when a device misses one reading.
 - The tooltip shows the running time and uses the app's light or dark colours.
+- Fixed the first-run taskbar hint on Windows 10 when the tray icon is hidden inside the overflow chevron (`^`), and improved vertical/RTL taskbar placement.
 
 ### Privacy, security and optional statistics
 - Local inventory and telemetry state files are now protected with Windows DPAPI.

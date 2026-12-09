@@ -63,19 +63,24 @@ components only and do not change these Terms.
 The Software keeps diagnostic data on your device. It never uploads these
 files.
 
-Anonymous usage and device compatibility statistics are optional. The
-first-run dialog shows a separate box for them, selected by default, also when changed
-Terms are shown again. You can clear it and accept these Terms with
-the box cleared, and you can turn the statistics on or off at any time in
-the Software's menu. Turning them off stops sending at once.
+Optional technical statistics and daily diagnostic summaries are OFF by
+default. The first-run dialog shows a separate optional box, unchecked by
+default; on updates that show revised Terms, your existing choice is
+preserved. Your choice does not affect battery monitoring features, and you
+can turn optional statistics and daily diagnostic summaries on or off
+independently at any time in Settings › Data. Turning them off stops
+sending at once.
 
-While they are on, the Software reports device discovery and changes in
-battery-reading health, numeric HID interface information, weekly usage
-and compatibility summaries, and periodic anonymous active-usage counts to
-oz3R. Google LLC (Firebase Authentication, Cloud Firestore and Google
-Analytics) processes these records as oz3R's service provider. What is sent,
-why, where, for how long and your rights are described in the privacy policy,
-which is part of these Terms:
+While enabled by your explicit opt-in, the Software reports device
+discovery and changes in battery-reading health, numeric HID interface
+information, weekly usage and compatibility summaries, daily numeric
+diagnostic summaries (read counters, taskbar placement and scrubbed crash
+sites), and periodic active-usage counts to oz3R using random pseudonymous
+installation identifiers. Google LLC (Firebase Authentication, Cloud
+Firestore and Google Analytics) processes these records as oz3R's service
+provider. What is sent, why, legal basis, international transfers, retention
+and your rights are described in the privacy policy, which is part of these
+Terms:
 https://github.com/EnesOZR/WBBS-App/blob/main/PRIVACY.md
 
 8. UPDATES AND CHANGES TO THESE TERMS

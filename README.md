@@ -8,7 +8,7 @@
 
 <p align="center">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4">
-  <img alt="Size under 2 MB" src="https://img.shields.io/badge/size-under%202%20MB-64748b">
+  <img alt="Size under 3 MB" src="https://img.shields.io/badge/size-under%203%20MB-64748b">
   <img alt="Free" src="https://img.shields.io/badge/price-free-64748b">
 </p>
 
@@ -43,7 +43,7 @@
 ## Features
 
 <table>
-  <tr><td><b>Every monitor</b></td><td>The battery levels sit next to the system tray on each taskbar.</td></tr>
+  <tr><td><b>Every monitor</b></td><td>The battery levels sit next to the system tray on each taskbar — choose which displays show it in <b>Settings › Displays</b>.</td></tr>
   <tr><td><b>Charging state</b></td><td>A lightning bolt and blue text while a device charges over a cable connected to this PC.</td></tr>
   <tr><td><b>Alerts</b></td><td>A notice when a battery runs low (15% by default; choose a level or turn it off in the menu) and when charging is complete.</td></tr>
   <tr><td><b>Instant</b></td><td>Reacts within seconds when a device connects, disconnects or wakes up.</td></tr>
@@ -61,9 +61,6 @@
 1. Install **Wireless & Bluetooth Battery Status** from the [Microsoft Store](https://apps.microsoft.com/detail/9P5PXP9CDGP7).
 2. On the first start, read and accept the license terms and the privacy policy.
 3. The battery levels appear next to the system tray. Point to or click a level for details. Click the app's tray icon to open the menu.
-
-> [!NOTE]
-> Downloaded an earlier version (1.0.2 or older) from this page? It keeps working but no longer receives updates. Install the Microsoft Store version to stay up to date. To remove the old one, run `WirelessBatteryStatus.exe --uninstall`, then delete the `.exe` file.
 
 ## Report a problem
 
@@ -150,4 +147,4 @@ Copyright © 2026 oz3R. All rights reserved.
 
 Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-<p align="center"><sub>Made by oz3R for Windows 10 and 11</sub></p>
+<p align="center"><sub>Made by oz3R for 💜</sub></p>

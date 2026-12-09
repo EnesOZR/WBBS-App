@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.4
+## 1.1.0
 
 ### Name and menu
 - Renamed the app to **Wireless & Bluetooth Battery Status** (existing settings and Microsoft Store updates carry over automatically).

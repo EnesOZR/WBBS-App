@@ -21,7 +21,7 @@ body:
     attributes:
       label: App version
       description: Settings › Apps › Installed apps › Wireless & Bluetooth Battery Status › Advanced options › Version
-      placeholder: 1.0.4
+      placeholder: 1.1.0
     validations:
       required: true
   - type: input
@@ -36,7 +36,7 @@ body:
     attributes:
       label: Crash report (optional)
       description: |
-        If the app crashed, attach the newest file from `%LOCALAPPDATA%\Packages\oz3R.WirelessBatteryStatus_t0fkjhhh5ff5a\LocalCache\Local\Wireless Battery Status\crashes\`. It contains no personal data.
+        If the app crashed, attach the newest file from `%LOCALAPPDATA%\Packages\oz3R.WirelessBatteryStatus_t0fkjhhh5ff5a\LocalCache\Local\Wireless & Bluetooth Battery Status\crashes\`. It contains no personal data.
   - type: textarea
     id: dump
     attributes:

@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Wireless & Bluetooth Battery Status**, published by oz3R
-Applies to releases from version 1.0.3 onward (updated for version 1.0.4).
+Applies to releases from version 1.0.3 onward (updated for version 1.1.0).
 
 ## Summary
 
@@ -14,7 +14,7 @@ Applies to releases from version 1.0.3 onward (updated for version 1.0.4).
 
 ## 1. Data stored on your PC
 
-The app keeps these files in its own private app storage (`%LOCALAPPDATA%\Wireless & Bluetooth Battery Status\` inside the Microsoft Store package's virtualized local cache, automatically migrated from the earlier `Wireless Battery Status` folder on upgrade), which Windows removes when you uninstall the app. Starting with version 1.0.4, `inventory.json`, `weekly-statistics.json`, `device-health.json`, `support-account.json` and `diagnostics-delivery.json` are encrypted on disk with the Windows Data Protection API (DPAPI) for the current Windows user.
+The app keeps these files in its own private app storage (`%LOCALAPPDATA%\Wireless & Bluetooth Battery Status\` inside the Microsoft Store package's virtualized local cache, automatically migrated from the earlier `Wireless Battery Status` folder on upgrade), which Windows removes when you uninstall the app. Starting with version 1.1.0, `inventory.json`, `weekly-statistics.json`, `device-health.json`, `support-account.json` and `diagnostics-delivery.json` are encrypted on disk with the Windows Data Protection API (DPAPI) for the current Windows user.
 
 | File | Contents | Purpose |
 |---|---|---|
@@ -31,7 +31,7 @@ The app keeps these files in its own private app storage (`%LOCALAPPDATA%\Wirele
 
 `inventory.json` contains:
 
-- **Displays:** resolution, refresh rate and scaling. From version 1.0.4 the processor, graphics card, memory size, mainboard and PC model are no longer recorded.
+- **Displays:** resolution, refresh rate and scaling. From version 1.1.0 the processor, graphics card, memory size, mainboard and PC model are no longer recorded.
 - **Windows:** edition, version and build; display language, region format and keyboard layouts.
 - **App:** version, distribution channel (Microsoft Store, or GitHub for earlier versions), selected language, first start time and number of starts.
 - **Supported devices:** for each wireless device the app recognises, its name, type, brand, USB vendor and product ID, the method used to read it, how many readings gave a battery level and how many did not, whether charging or a full charge was ever reported, and the first and last time it was seen.

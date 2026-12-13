@@ -147,4 +147,4 @@ Copyright © 2026 oz3R. All rights reserved.
 
 Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-<p align="center"><sub>Made by oz3R for 💜</sub></p>
+<p align="center"><sub>Made by oz3R with 💜</sub></p>

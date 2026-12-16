@@ -19,6 +19,7 @@
 <p align="center">
   <a href="#get-started">Get started</a> ·
   <a href="#features">Features</a> ·
+  <a href="#device-support">Device support</a> ·
   <a href="#report-a-problem">Report a problem</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#faq">FAQ</a>
@@ -56,6 +57,12 @@
 > [!NOTE]
 > A device must be connected to this PC to show its level. A wireless device that charges on its own charger, charging case or dock usually disconnects from the PC, so its level can't be shown until it reconnects. A device charging over a cable plugged into this PC stays visible, with its charging state.
 
+## Device support
+
+Bluetooth devices of any brand whose level Windows shows, Xbox-compatible controllers and wireless devices that report their battery in the standard way work automatically. On top of that, close to 200 named models and brand-wide wireless support from more than 30 brands, including Logitech, Razer, SteelSeries, Corsair, HyperX and ASUS, are read directly over their 2.4 GHz receiver or cable. The list covers almost 60 brands A–Z, Bluetooth highlights such as Apple, Bose, JBL, Samsung and Sony included.
+
+**[See the full list of supported devices →](SUPPORTED_DEVICES.md)** (brands A–Z, searchable by model name)
+
 ## Get started
 
 1. Install **Wireless & Bluetooth Battery Status** from the [Microsoft Store](https://apps.microsoft.com/detail/9P5PXP9CDGP7).
@@ -89,7 +96,7 @@ The files are kept in the app's private storage and are removed when you uninsta
 
 | File | Contents |
 |---|---|
-| `settings.ini` | Your settings |
+| `settings.ini`, `settings.ini.bak` | Your settings, and a copy used if the first file is damaged |
 | `inventory.json` | Displays, Windows version and languages, app language, recognised battery devices and their read counts, and basic information about other peripherals. Entries unseen for 180 days are removed |
 | `crashes\crash-*.json` | One report per crash: what happened and where, app version, uptime and a short hardware summary (up to 20 reports) |
 | `error.log` | Short log of recoverable problems (up to 256 KB) |
@@ -147,4 +154,4 @@ Copyright © 2026 oz3R. All rights reserved.
 
 Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-<p align="center"><sub>Made by oz3R with 💜</sub></p>
+<p align="center"><sub>Made by oz3R for 💜</sub></p>

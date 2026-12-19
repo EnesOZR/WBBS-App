@@ -18,7 +18,7 @@
 - From time to time a notification asks for a rating. A click on it opens a small card with Now, Later and "Don't ask again". It does not come before a battery level was read, nor within a week of a crash. The first request comes after about 10 days, the next ones 30 days apart, and never again after three without an answer.
 
 ### Menu and windows
-- The consent window always fits the screen, with its box and all buttons visible: on a small screen or at a high scale, the text above them scrolls in the room that is left. When it is moved to another monitor, it is laid out again for that one.
+- The consent window always fits the screen, with both boxes and buttons visible. It shows its whole text when the screen has room for it; on a small screen or at a high scale, the text scrolls in the room that is left. When it is moved to another monitor, it is laid out again for that one.
 - Hints on the taskbar point at the app's own tray icon, or at the ^ button when the icon is hidden behind it, instead of at the battery levels of the devices.
 - The menu shows the app version in its header.
 - Clicking a device's icon in the menu opens an inline icon picker (11 device icons plus Auto) to override the icon shown in the menu and on the taskbar. The icon shows a hand cursor and a plate behind it when the mouse is over it.
@@ -35,7 +35,7 @@
 ### Privacy and optional statistics
 - Where a network or country blocks Firebase, the optional records and support requests go to a regional fallback store hosted by Supabase. It is never used while Firebase answers or the PC is offline.
 - Statistics, support requests and diagnostic summaries stay separate in the fallback store too. There are no accounts there: each area has a random key of its own, kept encrypted on the PC. Turning statistics or diagnostic summaries off deletes the local account and key of that area.
-- The texts of the consent window are shorter, and the window is shown once more because the terms changed. Instead of a sharing box it has two equal buttons, "Accept and share" and "Accept without sharing"; neither is preselected, and one sentence says what the statistics are for. Sharing stays off until it is chosen again in this window or under Settings › Data, also for users who shared before. Diagnostic summaries that were turned off stay off.
+- The texts of the consent window are shorter, and the window is shown once more because the terms changed. The optional sharing box starts unchecked, also for users who shared before: sharing stays off until it is chosen again in this window or under Settings › Data. Diagnostic summaries that were turned off stay off.
 - A network that lets connections to Firebase hang without an answer is now recognized as blocked as well.
 - The privacy policy now names Supabase next to Google as a service provider, replaces the fixed deletion periods with retention for as long as reasonably necessary, and explains requests about data under GDPR Art. 11. It also describes the random keys of the fallback store and the developer's local backups.
 - The privacy policy states which commands the app sends to devices. It never changes device settings.

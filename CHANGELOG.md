@@ -21,6 +21,7 @@
 - The consent window always fits the screen, with both boxes and buttons visible: on a small screen or at a high scale, the text above them scrolls in the room that is left. When it is moved to another monitor, it is laid out again for that one.
 - Hints on the taskbar point at the app's own tray icon, or at the ^ button when the icon is hidden behind it, instead of at the battery levels of the devices.
 - The menu shows the app version in its header.
+- Clicking a device's icon in the menu opens an inline icon picker (11 device icons plus Auto) to override the icon shown in the menu and on the taskbar.
 - A device is shown as asleep only when it or its receiver says so. After a missed read, the last level stays as it was.
 - The tray tooltip shortens long names so that every battery level fits.
 
@@ -29,6 +30,7 @@
 - A failed device scan no longer discards battery levels that were already read.
 - Keyboards and mice with SONiX, Rongyuan or CompX ids are asked only when they have the HID channel of that protocol. Others that only share the ids are listed as unsupported instead of as not answering.
 - Support reports also cover the vendor channel of the H510-PRO headset, and the last answer of a device is kept even after many silent reads.
+- Improved automatic device icons for Bluetooth remotes (such as the Xiaomi Bluetooth Voice Remote), TWS earbuds, Bluetooth speakers, Nintendo Switch, SCYROX 8K mouse dongles, and H510-PRO / HyperX Cloud Stinger Core headsets.
 
 ### Privacy and optional statistics
 - Where a network or country blocks Firebase, the optional records and support requests go to a regional fallback store hosted by Supabase. It is never used while Firebase answers or the PC is offline.
@@ -36,6 +38,7 @@
 - The texts of the consent window are shorter, and the window is shown once more because the terms changed. The optional sharing box is off on a first start, an earlier choice is kept, and diagnostic summaries that were turned off stay off.
 - The privacy policy now names Supabase next to Google as a service provider, replaces the fixed deletion periods with retention for as long as reasonably necessary, and explains requests about data under GDPR Art. 11.
 - The privacy policy states which commands the app sends to devices. It never changes device settings.
+- When optional statistics are enabled, manual device icon overrides are reported only as fixed category tags (never custom text) inside anonymous device compatibility records.
 
 ### Stability
 - Microsoft Store checks never overlap, and the app no longer closes the Windows Runtime while a check or an install is still going on.

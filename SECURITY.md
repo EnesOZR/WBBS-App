@@ -19,7 +19,7 @@ You will get a reply within 7 days. Once the problem is confirmed, a fixed versi
 
 ## What the app does
 
-- **Network:** by default, the app only checks for updates through the Microsoft Store. If you enable optional anonymous statistics or optional daily diagnostic summaries (or manually send a device support report), the app connects over HTTPS to Google Firebase (`wbbs-db` / `wbbs-log`) and Google Analytics using anonymous technical IDs only. All optional sharing can be turned off in **Settings › Data**.
-- **Devices:** the app only sends read-only requests (battery level, charging state) to supported devices. Unknown devices are never sent any commands.
+- **Network:** by default, the app only checks for updates through the Microsoft Store. If you enable optional anonymous statistics or optional daily diagnostic summaries (or manually send a device support report), the app connects over HTTPS to Google Firebase (`wbbs-db` / `wbbs-log`) and Google Analytics, or to a fallback store hosted by Supabase when the network blocks Firebase, using anonymous technical IDs only. All optional sharing can be turned off in **Settings › Data**.
+- **Devices:** the app asks supported devices for their battery level and charging state, with the commands that open or wake the connection where a protocol needs them. It never changes user settings (DPI, lighting, macros, profiles). The only register it writes is the standard wireless notification flag of Logitech receivers, when that flag is off. Unknown devices are never sent any commands.
 - **Permissions:** the app runs as a normal user and writes only to its own private app storage, encrypting local inventory and telemetry state files with Windows DPAPI. It starts with Windows through its package; turn this off in **Settings › Apps › Startup**.
 - **Data:** local diagnostic files stay on your PC. See [PRIVACY.md](PRIVACY.md).

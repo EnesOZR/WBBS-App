@@ -1,5 +1,48 @@
 # Changelog
 
+## 1.1.3 (2026-12-19)
+
+### Low battery alerts
+- The low battery level can be set for all devices or for each one. The menu has a switch between General and Per-device; a click on a device opens its levels right below it.
+- Both texts of that switch are always shown in full, also on small screens and with long device names. Only the name of a device is shortened.
+- The levels to choose from are now Off, 5%, 10%, 15% and Custom. A level of 20, 25 or 30% that was set before is kept and shown as the custom one.
+- Changing the level no longer sends alerts while the menu is open. They come once, after it is closed, for the levels that were chosen.
+- Devices that report only a few levels, such as some controllers and headsets, now alert at their own low step, even when it lies above the chosen level.
+- A second alert comes when the battery is critical: at 5% or at an empty step.
+- An alert is no longer lost when Windows does not take it or a full-screen app is in front: it comes later.
+
+### Cards and updates
+- The app looks for a Microsoft Store update once or twice a day while it runs and after the PC wakes up, not only when it starts, and shows one notification per version.
+- An update has its own small card near the tray, opened by a click on its notification, instead of a part of the menu. It shows the progress, says when an install failed and leads to the Store.
+- The "update completed" card waits until the menu was used the next time.
+- From time to time a notification asks for a rating. A click on it opens a small card with Now, Later and "Don't ask again".
+
+### Menu and windows
+- The consent window always fits the screen, with both boxes and buttons visible: on a small screen or at a high scale, the text above them scrolls in the room that is left. When it is moved to another monitor, it is laid out again for that one.
+- Hints on the taskbar point at the app's own tray icon, or at the ^ button when the icon is hidden behind it, instead of at the battery levels of the devices.
+- The menu shows the app version in its header.
+- A device is shown as asleep only when it or its receiver says so. After a missed read, the last level stays as it was.
+- The tray tooltip shortens long names so that every battery level fits.
+
+### Devices
+- Razer: a failed reply counts as a missed read, and a device that gave a level once is no longer dropped from the list.
+- A failed device scan no longer discards battery levels that were already read.
+- Keyboards and mice with SONiX, Rongyuan or CompX ids are asked only when they have the HID channel of that protocol. Others that only share the ids are listed as unsupported instead of as not answering.
+- Support reports also cover the vendor channel of the H510-PRO headset, and the last answer of a device is kept even after many silent reads.
+
+### Privacy and optional statistics
+- Where a network or country blocks Firebase, the optional records and support requests go to a regional fallback store hosted by Supabase. It is never used while Firebase answers or the PC is offline.
+- Statistics, support requests and diagnostic summaries use separate anonymous accounts in the fallback store. Turning statistics or diagnostic summaries off deletes the local account of that area.
+- The texts of the consent window are shorter, and the window is shown once more because the terms changed. The optional sharing box is off on a first start, an earlier choice is kept, and diagnostic summaries that were turned off stay off.
+- The privacy policy now names Supabase next to Google as a service provider, replaces the fixed deletion periods with retention for as long as reasonably necessary, and explains requests about data under GDPR Art. 11.
+- The privacy policy states which commands the app sends to devices. It never changes device settings.
+
+### Stability
+- Microsoft Store checks never overlap, and the app no longer closes the Windows Runtime while a check or an install is still going on.
+- Daily diagnostic summaries (optional) say in which step the battery reading had stopped when it was restarted, as a name from a fixed list.
+- The taskbar and the menu are updated before statistics are recorded, so a fault in a record cannot hold back a battery level.
+- Failures of the taskbar window are written to the local error log.
+
 ## 1.1.2
 
 ### Devices

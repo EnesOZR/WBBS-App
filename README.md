@@ -76,7 +76,7 @@ Something not working, or a device not showing? Choose **Report a problem** in t
 - [Report a bug](https://github.com/EnesOZR/WBBS-App/issues/new?template=bug_report.yml)
 - [Request support for a device](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml)
 
-Only read-only requests are sent to devices. Unknown devices are never sent any commands.
+The app never changes your device settings (DPI, lighting, macros, profiles). It sends battery requests, and turns on the standard wireless notification flag on Logitech receivers that have it off. Unknown devices are never sent any commands.
 
 Found a security problem? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 
@@ -84,7 +84,7 @@ Found a security problem? Please report it privately, as described in [SECURITY.
 
 Wireless & Bluetooth Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. These files are never uploaded, and local inventory and telemetry state files are protected with the Windows Data Protection API (DPAPI). To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings › Data** in the menu: the saved data is deleted at once.
 
-**Optional technical statistics & daily diagnostic summaries are OFF by default.** The first-run box is unchecked by default (and updates preserve your previous choice). Your choice does not affect battery monitoring features, though opting in is the best way to help improve device compatibility and app reliability. When enabled, the app uses a random pseudonymous installation ID (no name, email or account) to share device models, battery-reading outcomes and level trends (never the battery percentage), short technical descriptions of device interfaces, weekly grouped display/taskbar summaries, daily numeric diagnostic summaries (read counters and scrubbed crash sites), and periodic active-usage pings to Google Analytics. Both options can be toggled independently at any time in **Settings › Data**. Manual device support reports are a separate choice with a full preview before sending.
+**Optional technical statistics & daily diagnostic summaries are OFF by default.** The first-run box is unchecked by default (and updates preserve your previous choice). Your choice does not affect battery monitoring features, though opting in is the best way to help improve device compatibility and app reliability. When enabled, the app uses a random pseudonymous installation ID (no name, email or account) to share device models, battery-reading outcomes and level trends (never the battery percentage), short technical descriptions of device interfaces, weekly grouped display/taskbar summaries, daily numeric diagnostic summaries (read counters and scrubbed crash sites), and periodic active-usage pings. The data goes to Google Firebase and Google Analytics, or to a fallback store hosted by Supabase where Firebase is blocked. Both options can be toggled independently at any time in **Settings › Data**. Manual device support reports are a separate choice with a full preview before sending.
 
 It does **not** collect your user name, computer name, Bluetooth device names you set, serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. Read the full [privacy policy](PRIVACY.md).
 

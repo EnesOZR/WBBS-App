@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/store-settings.png" alt="The compact menu with Settings open: taskbar indicator, diagnostics, language, low battery alert and theme." width="880">
+  <img src="docs/images/store-settings.png" alt="The compact menu of an earlier version with Settings open: taskbar indicator, diagnostics, language, low battery alert and theme." width="880">
 </p>
 
 ## Features
@@ -46,12 +46,13 @@
 <table>
   <tr><td><b>Every monitor</b></td><td>The battery levels sit next to the system tray on each taskbar — choose which displays show it in <b>Settings › Displays</b>.</td></tr>
   <tr><td><b>Charging state</b></td><td>A lightning bolt and blue text while a device charges over a cable connected to this PC.</td></tr>
-  <tr><td><b>Alerts</b></td><td>A notice when a battery runs low (15% by default; choose a level or turn it off in the menu) and when charging is complete.</td></tr>
+  <tr><td><b>Alerts</b></td><td>A notice when a battery runs low (15% by default) and again when it is critical, and when charging is complete. Choose one level for all devices or one for each, or turn the alerts off, in the menu.</td></tr>
   <tr><td><b>Instant</b></td><td>Reacts within seconds when a device connects, disconnects or wakes up.</td></tr>
   <tr><td><b>Details</b></td><td>Point to or click a level: device name, level, how long the device has been on, and data source.</td></tr>
   <tr><td><b>Your names</b></td><td>Rename a device in the menu; the name is kept on this PC only.</td></tr>
+  <tr><td><b>Your icons</b></td><td>Click a device's icon in the menu to choose one of 11 icons, or <b>Auto</b> for the automatic one.</td></tr>
   <tr><td><b>22 languages</b></td><td>English by default; change it from the menu. Light, dark or system theme.</td></tr>
-  <tr><td><b>Updates</b></td><td>Delivered by the Microsoft Store.</td></tr>
+  <tr><td><b>Updates</b></td><td>Delivered by the Microsoft Store. The app tells you when a new version is ready.</td></tr>
 </table>
 
 > [!NOTE]
@@ -104,6 +105,8 @@ The files are kept in the app's private storage and are removed when you uninsta
 | `device-health.json` | Only with sharing enabled: per-model battery read outcomes and pending health updates |
 | `support-account.json` | Only after a confirmed support report: separate anonymous account used to count one vote per installation |
 | `diagnostics-delivery.json` | Only with daily diagnostic summaries enabled: pending daily numeric summary and separate anonymous account credentials |
+| `supabase-key-*.json` | Only after an optional record or a support report had to use the fallback store: one random key for each kind of record |
+| `route-state.json` | Whether Firebase was found blocked and until when. No personal data |
 
 </details>
 

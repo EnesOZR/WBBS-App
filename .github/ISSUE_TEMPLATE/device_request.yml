@@ -6,7 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping add more devices. The device report below contains only device IDs and product names; Bluetooth addresses are masked.
+        Thanks for helping add more devices. The quickest way is in the app: **Settings › Request support for a device** sends the technical details for you, after you confirm.
+
+        This form is public. Paste only the hardware IDs asked for below, and leave out the Bluetooth address of a Bluetooth device (the 12 letters and digits after `DEV_`).
   - type: input
     id: device
     attributes:

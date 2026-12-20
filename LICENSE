@@ -65,11 +65,11 @@ files.
 
 Optional technical statistics and daily diagnostic summaries are OFF by
 default. The first-run dialog shows a separate optional box, unchecked by
-default; on updates that show revised Terms, your existing choice is
-preserved. Your choice does not affect battery monitoring features, and you
-can turn optional statistics and daily diagnostic summaries on or off
-independently at any time in Settings › Data. Turning them off stops
-sending at once.
+default. It is also unchecked when an update shows revised Terms: sharing
+then stays off until you opt in again. Your choice does not affect battery
+monitoring features, and you can turn optional statistics and daily
+diagnostic summaries on or off independently at any time in Settings ›
+Data. Turning them off stops sending at once.
 
 While enabled by your explicit opt-in, the Software reports device
 discovery and changes in battery-reading health, numeric HID interface
@@ -77,10 +77,10 @@ information, weekly usage and compatibility summaries, daily numeric
 diagnostic summaries (read counters, taskbar placement and scrubbed crash
 sites), and periodic active-usage counts to oz3R using random pseudonymous
 installation identifiers. Google LLC (Firebase Authentication, Cloud
-Firestore and Google Analytics) processes these records as oz3R's service
-provider. What is sent, why, legal basis, international transfers, retention
-and your rights are described in the privacy policy, which is part of these
-Terms:
+Firestore and Google Analytics) and, where Firebase is blocked, Supabase,
+Inc. (a fallback store) process these records as oz3R's service providers.
+What is sent, why, legal basis, international transfers, retention and your
+rights are described in the privacy policy, which is part of these Terms:
 https://github.com/EnesOZR/WBBS-App/blob/main/PRIVACY.md
 
 8. UPDATES AND CHANGES TO THESE TERMS

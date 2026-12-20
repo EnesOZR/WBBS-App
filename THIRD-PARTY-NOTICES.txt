@@ -1,13 +1,13 @@
-Wireless Battery Status - Third-party notices
-==============================================
+Wireless & Bluetooth Battery Status - Third-party notices
+=========================================================
 
-Wireless Battery Status (c) 2026 oz3R. All rights reserved.
+Wireless & Bluetooth Battery Status (c) 2026 oz3R. All rights reserved.
 
 The app includes the open-source components listed below. Each is used
 under its own license, reproduced in this file. Where a component is
 offered under a choice of licenses, it is used under the MIT License.
-These notices do not change the license terms of Wireless Battery
-Status itself (see LICENSE).
+These notices do not change the license terms of Wireless & Bluetooth
+Battery Status itself (see LICENSE).
 
 ------------------------------------------------------------------------
 Components

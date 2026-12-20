@@ -151,7 +151,7 @@ Transfers to them rely on the applicable Standard Contractual Clauses (including
 
 ## 7. Devices
 
-The app reads the battery level and charging state of your wireless devices. It never changes your device settings (DPI, lighting, macros, key assignments, profiles) and never sends commands to unknown devices. To devices it supports it sends battery requests and, where a device's protocol needs them before it answers, the commands that open or wake the connection. On Logitech receivers it also turns on the standard wireless notification flag when it is off, so that the receiver reports when a device wakes up or goes to sleep; every other bit of that register keeps its value. There is one more case, the device diagnostic report that you request (section 5): for that device only, the app reads its report layout and feature reports with Windows' standard read request, and never writes to it.
+The app reads the battery level and charging state of your wireless devices. It never changes persistent device settings (such as DPI, lighting, macros, key assignments or profiles) and never sends commands to unrecognized devices. It communicates with supported devices solely to retrieve their battery status. This includes temporary protocol-level session handshakes, link wake requests, or standard status and extended reporting modes where the device's protocol requires them. There is one more case, the device diagnostic report that you request (section 5): for that device only, the app reads its report layout and feature reports with Windows' standard read request, and never writes to it.
 
 ## 8. Children
 

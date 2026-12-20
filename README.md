@@ -76,7 +76,7 @@ Something not working, or a device not showing? Choose **Report a problem** in t
 - [Report a bug](https://github.com/EnesOZR/WBBS-App/issues/new?template=bug_report.yml)
 - [Request support for a device](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml)
 
-The app never changes your device settings (DPI, lighting, macros, profiles). It sends battery requests, runs the short session setup needed to read the Logitech G435 headset, and turns on the standard wireless notification flag on Logitech receivers that have it off. Unknown devices are never sent any commands.
+The app never changes persistent device settings (such as DPI, lighting, macros or profiles) and never sends commands to unrecognized devices. It communicates with supported devices solely to retrieve their battery status. This includes temporary protocol-level session handshakes, link wake requests, or standard status and extended reporting modes where the device's protocol requires them.
 
 Found a security problem? Please report it privately, as described in [SECURITY.md](SECURITY.md).
 

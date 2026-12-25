@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/images/banner.png" alt="Wireless & Bluetooth Battery Status: battery levels of your wireless devices, right on the Windows taskbar." width="880">
-</p>
+https://github.com/user-attachments/assets/8d2b3bed-256c-4de2-8080-b86c0f405709
 
 <p align="center">
   <b>The battery level of your wireless and Bluetooth mouse, keyboard, headset and controller, always visible on the Windows taskbar.</b>
@@ -27,30 +25,17 @@
 
 ---
 
-## Screenshots
-
-<p align="center">
-  <img src="docs/images/store-overview.png" alt="Headset, mouse, keyboard and game controller battery levels shown on the Windows taskbar." width="880">
-</p>
-
-<p align="center">
-  <img src="docs/images/store-taskbar.png" alt="The Wireless & Bluetooth Battery Status menu with four example devices and their battery levels, and the same levels on the taskbar." width="880">
-</p>
-
-<p align="center">
-  <img src="docs/images/store-settings.png" alt="The compact menu of an earlier version with Settings open: taskbar indicator, diagnostics, language, low battery alert and theme." width="880">
-</p>
-
 ## Features
 
 <table>
   <tr><td><b>Every monitor</b></td><td>The battery levels sit next to the system tray on each taskbar — choose which displays show it in <b>Settings › Displays</b>.</td></tr>
-  <tr><td><b>Charging state</b></td><td>A lightning bolt and blue text while a device charges over a cable connected to this PC.</td></tr>
+  <tr><td><b>Charging state</b></td><td>A bolt that fills while a device charges over a cable connected to this PC, a still green bolt at 100%, and a quiet "zZz" while a device sleeps.</td></tr>
   <tr><td><b>Alerts</b></td><td>A notice when a battery runs low (15% by default) and again when it is critical, and when charging is complete. Choose one level for all devices or one for each, or turn the alerts off, in the menu.</td></tr>
+  <tr><td><b>Sounds</b></td><td>Choose one of four notification sounds or add up to four of your own (<code>.mp3</code>, <code>.wav</code>, <code>.m4a</code>), and set the volume. In a full-screen game a low battery can play the sound only, without a notification.</td></tr>
   <tr><td><b>Instant</b></td><td>Reacts within seconds when a device connects, disconnects or wakes up.</td></tr>
   <tr><td><b>Details</b></td><td>Point to or click a level: device name, level, how long the device has been on, and data source.</td></tr>
   <tr><td><b>Your names</b></td><td>Rename a device in the menu; the name is kept on this PC only.</td></tr>
-  <tr><td><b>Your icons</b></td><td>Click a device's icon in the menu to choose one of 11 icons, or <b>Auto</b> for the automatic one.</td></tr>
+  <tr><td><b>Your icons</b></td><td>Click a device's icon in the menu to choose one of 10 icons, or <b>Auto</b> for the automatic one.</td></tr>
   <tr><td><b>22 languages</b></td><td>English by default; change it from the menu. Light, dark or system theme.</td></tr>
   <tr><td><b>Updates</b></td><td>Delivered by the Microsoft Store. The app tells you when a new version is ready.</td></tr>
 </table>
@@ -60,7 +45,11 @@
 
 ## Device support
 
-Bluetooth devices of any brand whose level Windows shows, Xbox-compatible controllers and wireless devices that report their battery in the standard way work automatically. On top of that, close to 200 named models and brand-wide wireless support from more than 30 brands, including Logitech, Razer, SteelSeries, Corsair, HyperX and ASUS, are read directly over their 2.4 GHz receiver or cable. The list covers almost 60 brands A–Z, Bluetooth highlights such as Apple, Bose, JBL, Samsung and Sony included.
+Bluetooth devices of any brand whose level Windows shows, Xbox-compatible controllers and wireless devices that report their battery in the standard way work automatically. On top of that, more than 250 named models and brand-wide wireless support from 48 brands, including Logitech, Razer, SteelSeries, Corsair, HyperX and ASUS, are read directly over their 2.4 GHz receiver or cable. The list covers 73 brands A–Z, Bluetooth highlights such as Apple, Bose, JBL, Samsung and Sony included.
+
+<p align="center">
+  <img src="docs/images/1-battery-on-your-taskbar.jpg" alt="Wireless & Bluetooth Battery Status: battery levels of mouse, microphone, keyboard, pen, headset, earbuds and controller, right on the Windows taskbar." width="880">
+</p>
 
 **[See the full list of supported devices →](SUPPORTED_DEVICES.md)** (brands A–Z, searchable by model name)
 
@@ -76,6 +65,7 @@ Something not working, or a device not showing? Choose **Report a problem** in t
 
 - [Report a bug](https://github.com/EnesOZR/WBBS-App/issues/new?template=bug_report.yml)
 - [Request support for a device](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml)
+- [Ask a question](https://github.com/EnesOZR/WBBS-App/issues/new?template=usage_help.yml)
 
 The app never changes persistent device settings (such as DPI, lighting, macros or profiles) and never sends commands to unrecognized devices. It communicates with supported devices solely to retrieve their battery status. This includes temporary protocol-level session handshakes, link wake requests, or standard status and extended reporting modes where the device's protocol requires them.
 
@@ -85,9 +75,9 @@ Found a security problem? Please report it privately, as described in [SECURITY.
 
 Wireless & Bluetooth Battery Status keeps a small amount of diagnostic data **on your PC** to help improve device support, including the brand and model of connected devices it cannot read yet. These files are never uploaded, and local inventory and telemetry state files are protected with the Windows Data Protection API (DPAPI). To turn diagnostics off, clear **Save diagnostics on this PC** under **Settings › Data** in the menu: the saved data is deleted at once.
 
-**Optional technical statistics & daily diagnostic summaries are OFF by default.** The sharing box is unchecked by default, also when an update shows revised terms: after such an update, sharing stays off until you opt in again. Your choice does not affect battery monitoring features, though opting in is the best way to help improve device compatibility and app reliability. When enabled, the app uses a random pseudonymous installation ID (no name, email or account) to share device models, battery-reading outcomes and level trends (never the battery percentage), short technical descriptions of device interfaces, weekly grouped display/taskbar summaries, daily numeric diagnostic summaries (read counters and scrubbed crash sites), and periodic active-usage pings. The data goes to Google Firebase and Google Analytics, or to a fallback store hosted by Supabase where Firebase is blocked. Both options can be toggled independently at any time in **Settings › Data**. Manual device support reports are a separate choice with a full preview before sending.
+**Optional technical statistics & daily diagnostic summaries are OFF by default.** The sharing box is unchecked by default. Version 1.1.4 asks everyone again, and sharing stays off until you opt in. Sharing is asked again only when the kind of data, its purpose or the category of its recipients changes. Your choice does not affect battery monitoring features, though opting in is the best way to help improve device compatibility and app reliability. When enabled, the app uses random pseudonymous IDs (no name, email or account) to share three kinds of technical data: **device compatibility** (device models, battery-reading outcomes and level trends, never the battery percentage, short technical descriptions of device interfaces and weekly display/taskbar summaries), **reliability** (daily numeric diagnostic summaries with read counters and scrubbed crash sites) and **active use** (app version, app language, distribution channel and Windows generation at most once a day under an ID of its own, which the server deletes when you opt out). The data is never sold and never used for user profiling or personalized ad tracking. It is processed for the developer by reputable third-party cloud database, hosting and diagnostic infrastructure providers. Both options can be toggled independently at any time in **Settings › Data**. Device support requests are separate: they work with sharing turned off, never turn it on, and are sent only after you can view the full report and confirm it.
 
-It does **not** collect your user name, computer name, Bluetooth device names you set, serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. Read the full [privacy policy](PRIVACY.md).
+It does **not** send your user name, computer name, Bluetooth device names you set (local files on your PC may contain them), serial numbers, hardware IDs, MAC or Bluetooth addresses, file paths or raw device data. The one exception for raw device data is a device support report that you confirm yourself: it holds the device's own answers, and you can read them before you send it. Read the full [privacy policy](PRIVACY.md).
 
 <details>
 <summary>What is stored</summary>
@@ -97,16 +87,17 @@ The files are kept in the app's private storage and are removed when you uninsta
 
 | File | Contents |
 |---|---|
-| `settings.ini`, `settings.ini.bak` | Your settings, and a copy used if the first file is damaged |
+| `settings.ini`, `settings.ini.bak` | Your settings, including the notification sound and its volume, and a copy used if the first file is damaged |
+| `sounds\custom-*.wav` | Only if you add your own notification sounds: up to 4 converted copies. Never sent |
 | `inventory.json` | Displays, Windows version and languages, app language, recognised battery devices and their read counts, and basic information about other peripherals. Entries unseen for 180 days are removed |
-| `crashes\crash-*.json` | One report per crash: what happened and where, app version, uptime and a short hardware summary (up to 20 reports) |
-| `error.log` | Short log of recoverable problems (up to 256 KB) |
-| `weekly-statistics.json` | Only with sharing enabled: pending weekly device and placement summaries and anonymous Firebase account credentials |
+| `crashes\crash-*.json` | One report per crash: what happened and where, app version, uptime, a short hardware summary and the last 20 lines of `error.log` (up to 20 reports) |
+| `error.log` | Short log of recoverable problems and of devices that appear or disappear, by type and USB ID (up to version 1.1.3 with their names; up to 256 KB) |
+| `weekly-statistics.json` | Only with sharing enabled: pending weekly device and placement summaries (up to version 1.1.3 also pseudonymous account credentials) |
 | `device-health.json` | Only with sharing enabled: per-model battery read outcomes and pending health updates |
-| `support-account.json` | Only after a confirmed support report: separate anonymous account used to count one vote per installation |
-| `diagnostics-delivery.json` | Only with daily diagnostic summaries enabled: pending daily numeric summary and separate anonymous account credentials |
-| `supabase-key-*.json` | Only after an optional record or a support report had to use the fallback store: one random key for each kind of record |
-| `route-state.json` | Whether Firebase was found blocked and until when. No personal data |
+| `support-account.json` | Only up to version 1.1.3, after a confirmed support report: which device models were already sent and a separate pseudonymous account. Version 1.1.4 keeps only the ID of that account until the records are linked, then deletes the file |
+| `diagnostics-delivery.json` | Only with daily diagnostic summaries enabled: pending daily numeric summary (up to version 1.1.3 also separate pseudonymous account credentials) |
+| `*-key-*.json`, `*-account-*.json` | Only after an optional record or a support report was sent: a random ID for each kind of record, without name, email or password. Opting out deletes the files of that option |
+| `route-state.json` | When a server may be asked again. Holds nothing about you |
 
 </details>
 
@@ -124,7 +115,7 @@ The app shows a Bluetooth device when Windows itself reports its battery level, 
 <summary><b>Does it slow down my PC or games?</b></summary>
 <br>
 
-No. It runs in the background with little memory and processor use. Devices are read once a minute, and right away when one connects.
+No. It runs in the background with little memory and processor use. Wireless devices are asked for their level only every few minutes, more often while they charge or run low, and right away when one connects or you open the menu. Mice and keyboards are left asleep while you are away.
 
 </details>
 
@@ -155,6 +146,6 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Copyright © 2026 oz3R. All rights reserved.
 
-Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). It is not open source. Versions 1.0.2 and earlier were released under the GNU General Public License v3.0. The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+Wireless & Bluetooth Battery Status is free to use under its [license terms](LICENSE). The open-source components it includes are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 <p align="center"><sub>Made by oz3R for 💜</sub></p>

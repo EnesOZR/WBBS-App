@@ -5,39 +5,40 @@
 **Works automatically**
 
 - **Bluetooth devices of any brand:** headphones, earbuds, mice, keyboards and controllers, whenever Windows shows their battery level.
-- **Xbox and Xbox-compatible controllers:** shown as full, medium, low or empty.
+- **Xbox and Xbox-compatible controllers:** with the Xbox Wireless Adapter as full, medium, low or empty; over Bluetooth in percent, whenever Windows shows their battery level.
 - **Other wireless mice, keyboards, headsets and controllers** that report their battery level in the standard way, over a cable or a 2.4 GHz receiver.
 
-**Read directly over 2.4 GHz / USB:** **186 named models** and brand-wide wireless support from **32 brands**, with 24 more popular models shown under their brand.
+**Read directly over 2.4 GHz / USB:** **258 named models** and brand-wide wireless support from **48 brands**, with 24 more popular models shown under their brand.
 
-**Bluetooth and Xbox highlights:** 27 more brands are listed so you can find them, marked *via Windows*. Any other Bluetooth brand works automatically too.
+**Bluetooth and Xbox highlights:** 25 more brands are listed so you can find them, marked *via Windows*. Any other Bluetooth brand works automatically too.
 
 Click a brand to expand its models, or press **Ctrl+F** to search. Not listed and not working? [Request support](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml).
 
 ## Brands A–Z
 
 **8** · [8BitDo](#8bitdo)  
-**A** · [AJAZZ](#ajazz) · [Akko](#akko) · [Anker Soundcore](#anker-soundcore) · [Apple](#apple) · [ASTRO](#astro) · [ASUS](#asus) · [ATK](#atk) · [Attack Shark](#attack-shark) · [Audeze](#audeze) · [AULA](#aula)  
-**B** · [Bang & Olufsen](#bang--olufsen) · [Beats](#beats) · [Bose](#bose)  
-**C** · [Corsair](#corsair)  
-**D** · [Dell](#dell)  
+**A** · [AJAZZ](#ajazz) · [Akko](#akko) · [Alienware](#alienware) · [Anker Soundcore](#anker-soundcore) · [Apple](#apple) · [ASTRO](#astro) · [ASUS](#asus) · [ATK](#atk) · [Attack Shark](#attack-shark) · [Audeze](#audeze) · [AULA](#aula)  
+**B** · [Bang & Olufsen](#bang--olufsen) · [Beats](#beats) · [BIGBIG WON](#bigbig-won) · [Bose](#bose)  
+**C** · [Corsair](#corsair) · [CROCIRIS](#crociris)  
+**D** · [Darmoshark](#darmoshark) · [Dell](#dell) · [DELUX](#delux)  
 **E** · [Edifier](#edifier) · [Endgame Gear](#endgame-gear) · [Epomaker](#epomaker) · [EWEADN](#eweadn)  
-**F** · [Finalmouse](#finalmouse)  
-**G** · [G-Wolves](#g-wolves) · [Glorious](#glorious)  
+**F** · [Finalmouse](#finalmouse) · [Flydigi](#flydigi)  
+**G** · [G-Wolves](#g-wolves) · [GameSir](#gamesir) · [Glorious](#glorious)  
 **H** · [Hator](#hator) · [Hitscan](#hitscan) · [HP](#hp) · [Huawei](#huawei) · [HyperX](#hyperx)  
+**I** · [Icefall](#icefall) · [Inphic](#inphic)  
 **J** · [Jabra](#jabra) · [JBL](#jbl)  
 **K** · [Keychron](#keychron)  
 **L** · [LAMZU](#lamzu) · [Lenovo](#lenovo) · [Logitech](#logitech)  
-**M** · [Marshall](#marshall) · [MCHOSE](#mchose) · [Microsoft](#microsoft)  
+**M** · [Marshall](#marshall) · [MCHOSE](#mchose) · [Microsoft](#microsoft) · [MSI](#msi)  
 **N** · [Nothing](#nothing) · [NuPhy](#nuphy)  
 **O** · [OnePlus](#oneplus)  
-**P** · [PlayStation (Sony)](#sony) · [Poly](#poly) · [Pulsar](#pulsar)  
+**P** · [PIAO](#piao) · [PlayStation (Sony)](#sony) · [Poly](#poly) · [Pulsar](#pulsar)  
 **R** · [Razer](#razer) · [Redragon](#redragon) · [Royal Kludge](#royal-kludge)  
 **S** · [Samsung](#samsung) · [Sennheiser](#sennheiser) · [Shokz](#shokz) · [Skullcandy](#skullcandy) · [Sony](#sony) · [SteelSeries](#steelseries)  
 **T** · [Technics](#technics) · [Turtle Beach](#turtle-beach)  
-**V** · [VAXEE](#vaxee) · [VXE](#vxe)  
-**W** · [WLMouse](#wlmouse) · [Womier](#womier)  
-**X** · [Xbox (Microsoft)](#microsoft) · [Xiaomi](#xiaomi)  
+**V** · [VAXEE](#vaxee) · [VGN](#vgn) · [VXE](#vxe)  
+**W** · [Waizowl](#waizowl) · [WLMouse](#wlmouse) · [Womier](#womier)  
+**X** · [Xbox (Microsoft)](#microsoft) · [Xiaomi](#xiaomi) · [XIBERIA](#xiberia)  
 **Z** · [ZOWIE](#zowie)  
 
 ## Brands
@@ -59,6 +60,13 @@ Click a brand to expand its models, or press **Ctrl+F** to search. Not listed an
 
 Wireless keyboards and mice on AJAZZ 2.4 GHz receivers.
 
+**2.4 GHz / USB — Mice**
+
+- AJ139 V2
+- AJ159 NearLink
+- AJ179 NearLink
+- AJ179 V2 MAX
+
 </details>
 
 <a id="akko"></a>
@@ -68,6 +76,16 @@ Wireless keyboards and mice on AJAZZ 2.4 GHz receivers.
 **Bluetooth (via Windows)**
 
 - Keyboards in Bluetooth mode
+
+</details>
+
+<a id="alienware"></a>
+<details>
+<summary><strong>Alienware</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- 610M
 
 </details>
 
@@ -168,9 +186,13 @@ Mice and keyboards paired to a ROG Omni receiver are shown too.
 
 <a id="atk"></a>
 <details>
-<summary><strong>ATK</strong> — Wireless mice (brand-wide) · 2.4 GHz / USB</summary>
+<summary><strong>ATK</strong> — 1 headset + wireless mice (brand-wide) · 2.4 GHz / USB</summary>
 
 ATK wireless mice.
+
+**2.4 GHz / USB — Headsets**
+
+- N9V2 Ultimate
 
 </details>
 
@@ -203,6 +225,13 @@ Other Attack Shark wireless keyboards and mice on their 2.4 GHz receivers.
 
 Wireless keyboards on the AULA 2.4 GHz receiver.
 
+**2.4 GHz / USB — Mice**
+
+- Kunlun L5
+- SC580
+- SC900
+- X5
+
 </details>
 
 <a id="bang--olufsen"></a>
@@ -228,6 +257,14 @@ Wireless keyboards on the AULA 2.4 GHz receiver.
 - Solo 4
 - Studio Buds
 - Studio Pro
+
+</details>
+
+<a id="bigbig-won"></a>
+<details>
+<summary><strong>BIGBIG WON</strong> — 2.4 GHz wireless controllers · 2.4 GHz / USB</summary>
+
+Wireless controllers on the BIGBIG WON 2.4 GHz receiver.
 
 </details>
 
@@ -274,6 +311,26 @@ Mice and keyboards paired to a Slipstream receiver are shown too.
 
 </details>
 
+<a id="crociris"></a>
+<details>
+<summary><strong>CROCIRIS</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- X7
+
+</details>
+
+<a id="darmoshark"></a>
+<details>
+<summary><strong>Darmoshark</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- 8K wireless mouse
+
+</details>
+
 <a id="dell"></a>
 <details>
 <summary><strong>Dell</strong> — Bluetooth mice &amp; keyboards (via Windows)</summary>
@@ -281,6 +338,17 @@ Mice and keyboards paired to a Slipstream receiver are shown too.
 **Bluetooth (via Windows)**
 
 - Bluetooth mice and keyboards
+
+</details>
+
+<a id="delux"></a>
+<details>
+<summary><strong>DELUX</strong> — 2 mice · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- M800 Pro
+- M900 Pro
 
 </details>
 
@@ -324,6 +392,11 @@ Mice and keyboards paired to a Slipstream receiver are shown too.
 
 Wireless keyboards and mice on EWEADN 2.4 GHz receivers.
 
+**2.4 GHz / USB — Mice**
+
+- S9
+- X23SE
+
 </details>
 
 <a id="finalmouse"></a>
@@ -337,11 +410,33 @@ Wireless keyboards and mice on EWEADN 2.4 GHz receivers.
 
 </details>
 
+<a id="flydigi"></a>
+<details>
+<summary><strong>Flydigi</strong> — 3 controllers · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Controllers**
+
+- Apex 5
+- Apex 6
+- Vader 5 Pro
+
+</details>
+
 <a id="g-wolves"></a>
 <details>
 <summary><strong>G-Wolves</strong> — Wireless mice (brand-wide) · 2.4 GHz / USB</summary>
 
 G-Wolves wireless mice.
+
+</details>
+
+<a id="gamesir"></a>
+<details>
+<summary><strong>GameSir</strong> — 1 controller · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Controllers**
+
+- Super Nova
 
 </details>
 
@@ -407,7 +502,7 @@ Other Hitscan wireless mice.
 
 <a id="hyperx"></a>
 <details>
-<summary><strong>HyperX</strong> — 19 models · 2.4 GHz / USB</summary>
+<summary><strong>HyperX</strong> — 20 models · 2.4 GHz / USB</summary>
 
 **2.4 GHz / USB — Headsets**
 
@@ -420,6 +515,7 @@ Other Hitscan wireless mice.
 - Cloud II Wireless
 - Cloud III S Wireless
 - Cloud III Wireless
+- Cloud MIX 2
 - Cloud Stinger 3 Wireless
 - Cloud Stinger Core Wireless
 - Cloud Stinger Core Wireless DTS
@@ -433,6 +529,26 @@ Other Hitscan wireless mice.
 - Pulsefire Haste 2 Wireless
 - Pulsefire Haste Wireless
 - Pulsefire Saga Pro
+
+</details>
+
+<a id="icefall"></a>
+<details>
+<summary><strong>Icefall</strong> — 1 keyboard · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Keyboards**
+
+- PRO G375
+
+</details>
+
+<a id="inphic"></a>
+<details>
+<summary><strong>Inphic</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- KP 8K
 
 </details>
 
@@ -451,7 +567,11 @@ Jabra wireless headsets, also through a Jabra Link 380 or Link 390 adapter.
 
 <a id="jbl"></a>
 <details>
-<summary><strong>JBL</strong> — Bluetooth headphones &amp; earbuds (via Windows)</summary>
+<summary><strong>JBL</strong> — 1 headset · 2.4 GHz / USB + Bluetooth</summary>
+
+**2.4 GHz / USB — Headsets**
+
+- Quantum 910 Wireless
 
 **Bluetooth (via Windows)**
 
@@ -464,7 +584,11 @@ Jabra wireless headsets, also through a Jabra Link 380 or Link 390 adapter.
 
 <a id="keychron"></a>
 <details>
-<summary><strong>Keychron</strong> — Keyboards &amp; mice in Bluetooth mode (via Windows)</summary>
+<summary><strong>Keychron</strong> — 1 mouse · 2.4 GHz / USB + Bluetooth</summary>
+
+**2.4 GHz / USB — Mice**
+
+- M6
 
 **Bluetooth (via Windows)**
 
@@ -509,13 +633,15 @@ Other LAMZU wireless mice, also while charging on the cable.
 
 <a id="logitech"></a>
 <details>
-<summary><strong>Logitech</strong> — Most wireless mice &amp; keyboards + 10 headsets · 2.4 GHz / USB</summary>
+<summary><strong>Logitech</strong> — Most wireless mice &amp; keyboards + 12 headsets · 2.4 GHz / USB</summary>
 
 Most Logitech wireless mice and keyboards, including the PRO X3 SUPERSTRIKE, also through LIGHTSPEED, Unifying and Bolt receivers. Headsets are read model by model:
 
 **2.4 GHz / USB — Headsets**
 
 - G PRO
+- G321 LIGHTSPEED
+- G325 LIGHTSPEED
 - G435 LIGHTSPEED
 - G522 LIGHTSPEED
 - G533
@@ -563,16 +689,49 @@ Most Logitech wireless mice and keyboards, including the PRO X3 SUPERSTRIKE, als
 
 <a id="mchose"></a>
 <details>
-<summary><strong>MCHOSE</strong> — 3 models + other 2.4 GHz keyboards · 2.4 GHz / USB</summary>
+<summary><strong>MCHOSE</strong> — 33 models + other 2.4 GHz keyboards · 2.4 GHz / USB</summary>
 
 **2.4 GHz / USB — Headsets**
 
+- G9 Pro
+- R9
 - V9 PRO
+- V9 Pro 2
+- V9 Turbo+
+- X9
 
 **2.4 GHz / USB — Keyboards**
 
+- G75 V2
+- G87 V3
 - G98 Pro
 - G98 V2
+- G98 V3
+- K99 V3
+
+**2.4 GHz / USB — Mice**
+
+- A5
+- A5 V2 Ultra
+- A5 V3
+- A7 Pro
+- A7 Ultra
+- A7 V2 Pro
+- A7 V2 Pro+
+- A7 V2 Ultra+
+- A7 V3 Pro
+- A7 V3 Pro+
+- A7 V3 Ultra+
+- A7X Ultra
+- AX5
+- AX5 V2
+- G3 A
+- G3 V2
+- K5 Ultra
+- K7 Ultra
+- K7 V2 Pro+
+- K7 V2 Ultra+
+- L7 Pro
 
 Other MCHOSE wireless keyboards on the 2.4 GHz receiver.
 
@@ -593,6 +752,16 @@ Other MCHOSE wireless keyboards on the 2.4 GHz receiver.
 - Xbox Adaptive Controller
 - Xbox Elite Wireless Controller Series 2
 - Xbox Wireless Controller
+
+</details>
+
+<a id="msi"></a>
+<details>
+<summary><strong>MSI</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- VERSA 300 ELITE WIRELESS
 
 </details>
 
@@ -629,6 +798,16 @@ Other MCHOSE wireless keyboards on the 2.4 GHz receiver.
 
 </details>
 
+<a id="piao"></a>
+<details>
+<summary><strong>PIAO</strong> — 1 mouse · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- 2.4G mouse
+
+</details>
+
 <a id="poly"></a>
 <details>
 <summary><strong>Poly</strong> — Headsets on the BT600 adapter · 2.4 GHz / USB</summary>
@@ -647,13 +826,17 @@ Pulsar wireless mice.
 
 <a id="razer"></a>
 <details>
-<summary><strong>Razer</strong> — Most wireless mice &amp; keyboards + 10 models · 2.4 GHz / USB</summary>
+<summary><strong>Razer</strong> — Most wireless mice &amp; keyboards + 14 models · 2.4 GHz / USB</summary>
 
 Most Razer wireless mice and keyboards, also through a HyperSpeed receiver or on the Mouse Dock V2 Pro.
 
 **2.4 GHz / USB — Headsets**
 
+- Barracuda X (2022)
+- Barracuda X Chroma
+- BlackShark V2 HyperSpeed
 - BlackShark V2 Pro (2020)
+- BlackShark V2 Pro (2023)
 - BlackShark V3 Pro
 - BlackShark V3 X
 - Nari
@@ -686,6 +869,11 @@ Most Razer wireless mice and keyboards, also through a HyperSpeed receiver or on
 <summary><strong>Redragon</strong> — 2.4 GHz wireless mice &amp; keyboards · 2.4 GHz / USB</summary>
 
 Redragon wireless mice and keyboards (2.4 GHz).
+
+**2.4 GHz / USB — Mice**
+
+- M602-KS
+- M690 PRO
 
 </details>
 
@@ -755,6 +943,7 @@ A DualShock 4 is also shown through the Sony wireless adapter.
 
 **2.4 GHz / USB — Headsets**
 
+- INZONE Buds
 - INZONE H5
 - INZONE H9 II
 - PULSE 3D
@@ -857,6 +1046,17 @@ VAXEE wireless mice.
 
 </details>
 
+<a id="vgn"></a>
+<details>
+<summary><strong>VGN</strong> — 2 mice · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- Dragonfly 3 MINI Turbo
+- Dragonfly 3 Turbo
+
+</details>
+
 <a id="vxe"></a>
 <details>
 <summary><strong>VXE</strong> — 1 mouse · 2.4 GHz / USB</summary>
@@ -867,12 +1067,23 @@ VAXEE wireless mice.
 
 </details>
 
-<a id="wlmouse"></a>
+<a id="waizowl"></a>
 <details>
-<summary><strong>WLMouse</strong> — 1 mouse · 2.4 GHz / USB</summary>
+<summary><strong>Waizowl</strong> — 1 mouse · 2.4 GHz / USB</summary>
 
 **2.4 GHz / USB — Mice**
 
+- OGM 8K
+
+</details>
+
+<a id="wlmouse"></a>
+<details>
+<summary><strong>WLMouse</strong> — 2 mice · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Mice**
+
+- Beast Max
 - YING
 
 </details>
@@ -893,6 +1104,17 @@ Wireless keyboards on the Womier 2.4 GHz receiver.
 
 - Redmi Buds series
 - Xiaomi Buds series
+
+</details>
+
+<a id="xiberia"></a>
+<details>
+<summary><strong>XIBERIA</strong> — 2 headsets · 2.4 GHz / USB</summary>
+
+**2.4 GHz / USB — Headsets**
+
+- K03S Wireless 7.1
+- K06S Wireless
 
 </details>
 
@@ -921,4 +1143,5 @@ Other ZOWIE wireless mice with the -DW name ending.
 - **Logitech G435 with its original receiver:** the level cannot be read without interrupting the headset's audio, so it is not shown. The G435 with the newer receiver works.
 - **Keychron keyboards** show their level in Bluetooth mode only, when Windows reports it. With the cable or the 2.4 GHz receiver, the keyboard does not share its level.
 - **MCHOSE S9 PRO:** the headset does not share its level, so none is shown.
+- **ASUS AURA LED Controller:** the lighting controller of the motherboard has no battery, so WBBS ignores it.
 - **Bluetooth headsets:** if the headset's hands-free (call audio) option is turned off in Windows, Windows has no level to show.

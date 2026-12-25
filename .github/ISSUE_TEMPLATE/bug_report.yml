@@ -1,12 +1,57 @@
 name: Bug report
-description: Something doesn't work as expected
+description: Something in WBBS doesn't work as expected
+title: "Bug: "
 labels: ["bug"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues are public.** Before you post text, a screenshot or a file, open it and remove personal names, such as a device called "Anna's headphones", user names and folder paths. Files from version 1.1.3 or earlier can contain device names.
+  - type: input
+    id: version
+    attributes:
+      label: WBBS version
+      description: Shown in the top right corner of the app's menu. Also under Windows Settings › Apps › Installed apps › Wireless & Bluetooth Battery Status › Advanced options › Version.
+      placeholder: 1.1.4
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Install source
+      options:
+        - Microsoft Store
+        - Standalone
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue category
+      options:
+        - Taskbar strip
+        - Battery reading wrong
+        - Notification or card
+        - Crash or startup
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: what-happened
     attributes:
-      label: What happened?
-      description: What did you expect, and what happened instead?
+      label: What happened, and what did you expect?
+      placeholder: |
+        The level of my mouse stays at 100%.
+        I expected about 60%, as in the maker's app.
     validations:
       required: true
   - type: textarea
@@ -16,30 +61,17 @@ body:
       placeholder: |
         1. Connect the headset
         2. ...
-  - type: input
-    id: version
-    attributes:
-      label: App version
-      description: Shown in the top right corner of the app's menu. Also under Windows Settings › Apps › Installed apps › Wireless & Bluetooth Battery Status › Advanced options › Version.
-      placeholder: 1.1.3
     validations:
       required: true
   - type: input
-    id: windows
+    id: device
     attributes:
-      label: Windows version
-      placeholder: Windows 11 24H2
-    validations:
-      required: true
+      label: Device (optional)
+      description: "For device problems: brand, model and how it is connected."
+      placeholder: SteelSeries Aerox 5 Wireless over Bluetooth
   - type: textarea
     id: crash
     attributes:
       label: Crash report (optional)
       description: |
-        If the app crashed, attach the newest file from `%LOCALAPPDATA%\Packages\oz3R.WirelessBatteryStatus_t0fkjhhh5ff5a\LocalCache\Local\Wireless & Bluetooth Battery Status\crashes\`. If that folder does not exist, look in `%LOCALAPPDATA%\Wireless & Bluetooth Battery Status\crashes\`. It contains no personal data.
-  - type: textarea
-    id: dump
-    attributes:
-      label: Device report (optional)
-      description: For device problems, the device model, how it connects (USB receiver, cable or Bluetooth), and its hardware IDs from Device Manager › the device › Properties › Details › Hardware Ids. For a Bluetooth device, leave out its Bluetooth address (the 12 letters and digits after `DEV_`).
-      render: text
+        If the app crashed, attach the newest file from `%LOCALAPPDATA%\Packages\oz3R.WirelessBatteryStatus_t0fkjhhh5ff5a\LocalCache\Local\Wireless & Bluetooth Battery Status\crashes\`. If that folder does not exist, look in `%LOCALAPPDATA%\Wireless & Bluetooth Battery Status\crashes\`. The file holds the last 20 lines of the app's log. Open it first and remove personal names, such as "Anna's headphones", user names and folder paths: this form is public, and files from version 1.1.3 or earlier can contain the names of your devices.

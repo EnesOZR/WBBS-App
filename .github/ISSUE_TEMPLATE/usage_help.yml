@@ -1,0 +1,45 @@
+name: Question or setup help
+description: You are not sure how something in WBBS works
+title: "Question: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **A quick look first. These points answer most questions:**
+
+        - **No level for a device:** look for it in the [list of supported devices](https://github.com/EnesOZR/WBBS-App/blob/main/SUPPORTED_DEVICES.md). If it is missing, choose **Settings › Request support for a device** in the app.
+        - **Bluetooth or 2.4 GHz dongle:** over Bluetooth, WBBS shows the level that Windows knows. Over a dongle or cable, it asks the device itself, so the same device can behave differently.
+        - **A quiet `zZz`:** the device sleeps, and the level is the last known one. It updates when you use the device.
+        - **Nothing on the taskbar:** the indicator needs free room next to the tray. Check **Settings › Displays**, or close a few pinned apps.
+
+        **Issues are public.** Leave out personal device names and user names.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick checks
+      options:
+        - label: I read the four points above.
+          required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options:
+        - Windows 11
+        - Windows 10
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device (optional)
+      description: Brand, model and how it is connected.
+      placeholder: Sony WH-1000XM5 over Bluetooth
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What do you want to do, and what do you see instead?
+    validations:
+      required: true

@@ -1,5 +1,14 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Is my device supported?
+    url: https://github.com/EnesOZR/WBBS-App/blob/main/SUPPORTED_DEVICES.md
+    about: The full list of brands and models, and the known limitations.
+  - name: How to use WBBS, and FAQ
+    url: https://github.com/EnesOZR/WBBS-App/blob/main/README.md#get-started
+    about: First steps, the menu, and answers to common questions.
+  - name: Privacy
+    url: https://github.com/EnesOZR/WBBS-App/blob/main/PRIVACY.md
+    about: What the app stores on your PC and what it sends only when you agree.
   - name: Report a security problem
     url: https://github.com/EnesOZR/WBBS-App/security/advisories/new
     about: Please report security problems privately.

@@ -1,5 +1,79 @@
 # Changelog
 
+## 1.1.4 (2026-12-25)
+
+### Notification sounds
+- Choose the sound of the app's notifications: four own sounds, or none.
+- Add up to four sounds of your own (`.mp3`, `.wav` or `.m4a`, at most 10 seconds and 5 MB). The app keeps its own copy, so the original file can be moved or deleted.
+- A volume slider applies to every sound and plays a sample when it is released.
+- In a full-screen game a low battery can play the sound only. The notification itself comes after the game. This can be turned off.
+- The app stays silent when notifications or their sounds are turned off in Windows, and during presentations.
+
+### Devices
+- Xbox controllers connected over Bluetooth show their level in percent, whenever Windows reports it.
+- New: many MCHOSE mice and headsets, AJAZZ and EWEADN mice on their shared 2.4 GHz receiver, Razer BlackShark V2 HyperSpeed and BlackShark V2 Pro (2023), Barracuda X, HyperX Cloud MIX 2, XIBERIA K06S and K03S 7.1, Redragon M690 PRO and M602-KS, DELUX, Inphic and EWEADN S9 mice, Alienware 610M, AULA Kunlun L5 and SC580, AJAZZ AJ179 V2 MAX, MCHOSE G75 V2 and K99 V3 keyboards, MCHOSE G87 V3 and G98 V3 and Icefall PRO G375 keyboards, AJAZZ NearLink, MSI VERSA 300 ELITE, CROCIRIS X7, Waizowl OGM 8K, Darmoshark 8K and VGN Dragonfly 3 Turbo mice, Logitech G321 and G325 LIGHTSPEED headsets, Sony INZONE Buds, JBL Quantum headsets, and more receivers of Rapoo, WLMouse, LAMZU and CompX-based mice and keyboards. The BlackShark V2 Pro (2023) and the Barracuda X send their level by themselves, so the first level can take a while. Most of these readers have not been confirmed on every model yet. If a level is missing or wrong, use **Settings › Request support for a device**.
+- New: Flydigi Apex 5, Apex 6 and Vader 5 Pro, GameSir Super Nova and BIGBIG WON controllers show the level that the controller itself reports, in one row with its own name instead of "Xbox Gamepad". Flydigi controllers report steps of 20 or 10 percent, and no number while they charge.
+- Fixed: Rapoo mice and keyboards that push their level were never shown.
+- Fixed: a switched-off HyperX Cloud III S, SteelSeries Arctis Nova 5 or a ROG receiver without its mouse is treated as switched off instead of as an error.
+- Fixed: a mouse or keyboard that was silent for some minutes comes back sooner after it is used again.
+- Two receivers of the same model are shown as two devices, each with its own name, icon and alert level.
+- Battery levels of several Logitech, HyperX, ZOWIE and Finalmouse devices use a new battery curve. These levels are estimates and can differ by some points from earlier versions and from the maker's software.
+- Wireless devices are asked less often while their level is known, and sooner while they charge or run low. Mice and keyboards are left asleep while nobody uses the PC.
+- A device whose driver no longer answers does not keep an old level on screen: the level is marked as old and then disappears.
+- A device in firmware update mode is never asked for its battery.
+- The ASUS AURA lighting controller of a motherboard has no battery and is no longer listed under **Settings › Request support for a device**.
+- Mice on a receiver that several brands share use the name that the device itself reports, instead of a fixed Redragon or LAMZU name.
+- A controller with a reader of its own takes over the name, icon and alert level that were set for its "Xbox Gamepad" row, and another controller's row is never hidden by mistake.
+- An invalid battery answer of a Jabra, Arctis Nova or Corsair headset is ignored instead of being shown as 100%.
+- Fixed: many Bluetooth keyboards, for example AULA F87 Pro, AULA F99 and MCHOSE G87, were shown as a mouse.
+- Fixed: "Apple" or "Samsung" stood before the name of keyboards from other makers that use an ID of these brands.
+- A mouse whose receiver only calls itself "2.4G" is shown with a clearer name.
+- Device names in Chinese, Japanese, Korean and Thai are no longer emptied in support requests and optional records.
+
+### Taskbar and menu
+- New device icons, drawn on whole pixels so that they stay clear on small taskbars, and a sharper app icon.
+- New marks next to the level: a bolt that fills while the device charges, a green bolt with a few falling dots at 100% on the cable, and a quiet "zZz" while it sleeps. The animation stops in full-screen apps, on the lock screen and when Windows animations are turned off.
+- One device is shown in one row, two or more always in two rows, on Windows 10 and Windows 11.
+- Without enough room the devices scroll by in an endless loop, moved in step with the screen. The ends fade out softly, the loop slows to a stop under the pointer, and a new battery level no longer makes it jump.
+- The indicator works on taskbars at the left and right edge of the screen, and stays next to the tray on right-to-left taskbars.
+- The indicator checks its place, returns when something moved it, and no longer covers app buttons for a moment after the taskbar changes.
+- The indicator also appears when Windows does not tell the app where the app buttons end.
+- The indicator closes the gap soon after News and interests is turned off in Windows 10, and makes room for Widgets beside the tray in Windows 11.
+- The tray icon returns after Windows Explorer restarts.
+- The menu opens, closes and scrolls more smoothly.
+- A right click on the taskbar indicator opens the menu. Starting the app a second time opens it as well, instead of a message that the app is already running.
+- Device icons keep their place on the taskbar while a battery level changes.
+- Numbers and percent signs follow the language of the app, for example %85 in Turkish.
+- There are now 10 icons to choose from. The tablet icon is gone; a device that used it goes back to Auto.
+
+### Notifications and updates
+- A low battery and a completed charge are shown on a card of the app, with the picture, name and level of the device. The card appears even when notifications are turned off in Windows, waits while nobody uses the PC, and does not cover full-screen apps.
+- All alert settings are now in one menu, **Settings › Alerts**: low battery with its levels and sounds, and charge complete.
+- **Settings › Alerts › Charge complete alert** turns the notification about a full charge on or off. It is on by default.
+- An available update and the rating question open their card directly, without a Windows notification first, so they also appear when notifications are turned off in Windows. The card does not take the focus from the window in use.
+- Low battery, charge complete, update and rating cards wait while Do Not Disturb is on. "Charge complete" also waits until a full-screen app is closed.
+- Update and rating cards stay open until you close them or choose a button. A click elsewhere no longer closes them; during a full-screen app they step aside and come back.
+- An update started in the app is downloaded first and installed after a full-screen app ends.
+- The app asks for a rating after about 10 days at the earliest and only after 5 days of use, when every connected device shows its level, and never within a week of a crash.
+
+### Privacy and optional statistics
+- The consent window is shown once more because the terms changed. Sharing stays off until it is chosen again in this window or under Settings › Data.
+- The privacy policy and the license terms are shorter and easier to read. They describe the service providers by category: third-party cloud database, hosting and diagnostic infrastructure providers.
+- The app no longer uses web analytics. If one service provider cannot take a record, it goes to another one, under the same choices and with the same content. The active-use count has no such backup.
+- The policy and the terms say that the app does not currently display ads, and what would happen first if a later version did.
+- The active-use count has a random ID of its own that cannot be matched with other records. Turning statistics off also has it deleted on the server.
+- Turning sharing off stops requests that are already waiting or running.
+- A daily diagnostic summary also says where in the app an error was caught, which tasks failed, which readers stopped answering, and how often a record had to go to the backup store. It holds no messages, names, serial numbers or paths of your PC.
+- Support reports of Razer devices leave out the part of an answer that can hold a serial number.
+- A confirmed support request that cannot be delivered is kept encrypted on the PC for up to 14 days and sent when a connection exists.
+- The terms and the privacy policy state it plainly: the data is never sold and never used for profiling, personalized advertising or ad tracking.
+
+### Stability
+- Removed a likely cause of a rare crash inside Windows components. Optional diagnostic summaries now also name the part of the app in which a crash happened.
+- The app does less work in the background, above all during full-screen games and while the PC is locked.
+- Settings are saved more safely, and a damaged settings file is completed from its backup.
+- Uninstalling removes only the files of the app.
+
 ## 1.1.3 (2026-12-20)
 
 ### Low battery alerts
@@ -25,9 +99,9 @@
 
 ### Privacy and optional statistics
 - The consent window is shown once more because the terms changed. The optional sharing box starts unchecked, also for users who shared before: sharing stays off until it is chosen again in this window or under Settings › Data.
-- Where a network or country blocks Firebase, support requests and the optional records go to a regional fallback store hosted by Supabase. It is not used while Firebase answers or the PC is offline.
+- Where a network or country blocks the main service, support requests and the optional records go to a regional fallback store. It is not used while the main service answers or the PC is offline.
 - The fallback store has no accounts. Statistics, support requests and diagnostic summaries stay separate there, each with a random key of its own that is kept encrypted on the PC. Turning statistics or diagnostic summaries off deletes the key of that area.
-- The privacy policy names Supabase next to Google as a service provider, explains how long records are kept and how requests about data are handled, and states how the app communicates with devices. The app never changes persistent device settings.
+- The privacy policy describes the additional service provider, explains how long records are kept and how requests about data are handled, and states how the app communicates with devices. The app never changes persistent device settings.
 - With optional statistics on, a device icon you choose is reported only as a fixed category, never as text.
 
 ### Updates and ratings
@@ -163,7 +237,7 @@
 - Optional anonymous usage and device compatibility statistics: a box in the first-run dialog, ticked by default in this version, can be turned off in **Settings**, with a random ID that is replaced when statistics are turned off and on again. Local diagnostic files are never sent
 
 ### Look and license
-- License terms are shown at first start; versions after 1.0.2 are not open source
+- License terms are shown at first start
 - New app icon on the taskbar, in the tray, in the Start menu and on the Store tiles
 
 ### Fixes

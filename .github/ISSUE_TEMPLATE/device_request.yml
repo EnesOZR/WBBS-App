@@ -1,54 +1,68 @@
 name: Device support request
-description: Ask for a wireless device that doesn't show its battery level yet
+description: A wireless device shows no battery level in WBBS
 title: "Device support: "
-labels: ["device support"]
+labels: ["device-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping add more devices. The quickest way is in the app: **Settings › Request support for a device** sends the technical details for you, after you confirm.
+        **The fastest way is inside WBBS.** Right-click the tray icon or the taskbar indicator, then choose **Settings › Request support for a device**. It collects the technical details for you, needs no other tool, and sends nothing before you confirm.
 
-        This form is public. Paste only the hardware IDs asked for below, and leave out the Bluetooth address of a Bluetooth device (the 12 letters and digits after `DEV_`).
+        Open an issue here to follow the progress, to add details about the model, or when the app does not list the device.
+
+        **Issues are public.** Leave out personal device names and Bluetooth addresses.
   - type: input
     id: device
     attributes:
-      label: Device
-      description: Brand and model
+      label: Device brand and exact model
+      description: As printed on the device or its box.
       placeholder: Logitech G Pro X Superlight 2
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Device type
+      options:
+        - Mouse
+        - Keyboard
+        - Headset
+        - Earbuds
+        - Controller
+        - Speaker
+        - Microphone
+        - Remote
+        - Pen
+        - Other
     validations:
       required: true
   - type: dropdown
     id: connection
     attributes:
-      label: Connection
+      label: Connection type
       options:
-        - USB wireless receiver (dongle)
+        - 2.4 GHz USB dongle
         - Bluetooth
         - USB cable
     validations:
       required: true
   - type: dropdown
-    id: windows-shows
+    id: sent
     attributes:
-      label: Does Windows show the battery level under Settings › Bluetooth & devices?
+      label: Did you already send a support request from the app?
       options:
         - "Yes"
         - "No"
-        - Not a Bluetooth device
-    validations:
-      required: true
-  - type: textarea
-    id: dump
-    attributes:
-      label: Device report
-      description: |
-        With the device connected and turned on, open Device Manager, find the device (or its USB receiver), open Properties › Details › Hardware Ids, and paste the values here.
-      render: text
     validations:
       required: true
   - type: input
-    id: vendor-software
+    id: usb-id
     attributes:
-      label: Vendor software
-      description: Which app normally shows the battery level for this device, if any?
-      placeholder: Logitech G HUB
+      label: USB VID:PID (optional)
+      description: "Device Manager › the device or its dongle › Properties › Details › Hardware Ids: VID_1A2B&PID_3C4D is 1A2B:3C4D."
+      placeholder: 1A2B:3C4D
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: For example the maker's app that shows the level, or whether Windows shows it under Bluetooth & devices.

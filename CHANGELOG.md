@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.5 (2026-12-26)
+## 1.1.5 (2026-12-27)
 
 ### Menu
 - The Settings menu has its own icons, drawn in one style and in the color of the menu text. The notification sound has a melody icon.

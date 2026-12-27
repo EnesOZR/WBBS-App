@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/8d2b3bed-256c-4de2-8080-b86c0f405709
 
 <p align="center">
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4">
-  <img alt="Size under 3 MB" src="https://img.shields.io/badge/size-under%203%20MB-64748b">
+  <img alt="Download under 3 MB" src="https://img.shields.io/badge/download-under%203%20MB-64748b">
   <img alt="Free" src="https://img.shields.io/badge/price-free-64748b">
 </p>
 
@@ -61,7 +61,7 @@ Bluetooth devices of any brand whose level Windows shows, Xbox-compatible contro
 
 ## Report a problem
 
-Something not working, or a device not showing? Choose **Report a problem** in the menu, or open an issue here:
+Something not working, or a device not showing? Choose **Settings › Report a problem** in the menu, or open an issue here:
 
 - [Report a bug](https://github.com/EnesOZR/WBBS-App/issues/new?template=bug_report.yml)
 - [Request support for a device](https://github.com/EnesOZR/WBBS-App/issues/new?template=device_request.yml)

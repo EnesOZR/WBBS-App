@@ -21,7 +21,7 @@ body:
       label: Install source
       options:
         - Microsoft Store
-        - Standalone
+        - GitHub download (version 1.0.2 or earlier)
     validations:
       required: true
   - type: dropdown

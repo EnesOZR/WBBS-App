@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/51bb126c-b611-4596-a667-ea7ced6d7fe0
 </table>
 
 > [!NOTE]
-> A device must be connected to this PC to show its level. A wireless device that charges on its own charger, charging case or dock usually disconnects from the PC, so its level can't be shown until it reconnects. A device charging over a cable plugged into this PC stays visible, with its charging state.
+> A device must be connected to this PC to show its level. A wireless device that charges on its own charger, charging case or dock usually disconnects from the PC, so its level can't be shown until it reconnects. A device charging over a cable plugged into this PC stays visible, with its charging state, if WBBS can read it over the cable. Some devices send no level over USB.
 
 ## Device support
 

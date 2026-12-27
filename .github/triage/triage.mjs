@@ -55,7 +55,7 @@ export const TOPICS = {
   'Crash or startup': 'crash',
   Other: 'other',
 };
-const HEADLINES = { device: 'Device not detected or disappears', strip: 'Taskbar strip layout, overlap or multi-monitor' };
+const HEADLINES = { device: 'Device not detected or disappears', strip: 'Taskbar strip layout, overlap or multi-monitor', link: 'Battery percentage missing over cable or dongle' };
 const NO_NAME = new Set(['n', 'na', 'none', 'nothing', 'any', 'all', 'every', 'yes', 'and', 'or', 'over', 'via', 'connected', '2', '4', 'ghz', '4ghz', '5ghz']);
 
 const DEVICE_NOUN = /^(?:devices?|keyboards?|mouse|mouses|mice|trackballs?|touchpads?|headsets?|headphones?|earphones?|earbuds?|buds|airpods|controllers?|gamepads?|joysticks?|speakers?|microphones?|mics?|pens?|stylus|remotes?|dongles?|receivers?)$/;
@@ -69,10 +69,22 @@ const DETECTS = new RegExp(`(?:${DETECTION}|undetected|unrecogni[sz]ed)$`);
 const DEVICE_CONTEXT = /\b(?:sleep(?:s|ing)?|asleep|slept|idle|idling|standby|hibernat\w*|wak(?:e|es|ing|en|ens)|woke|re-?connect(?:s|ed|ing|ion)?|dongles?|receivers?|bluetooth|ports?)\b|\b2\.4\s?ghz\b/;
 const LAYOUT = /\b(?:overlap(?:s|ped|ping)?|cover(?:s|ed|ing)?|clocks?|monitors?|behind|cut off|align(?:s|ed|ment)?|positions?|positioned|flicker(?:s|ed|ing)?|jump(?:s|ed|ing)?|wrong place|full-?\s?screen)\b|\b(?:second|2nd|third|other|external|main|primary|extended|both|each|every|multiple|multi|two|three|dual)[- ](?:displays?|screens?)\b/;
 
+const CABLE = /\b(?:wired|cables?|usb-c|type-c)\b|\b(?:over|via|through|by|on|with)\s+(?:an?\s+|the\s+|its\s+)?usb\b(?!\s+(?:dongle|receiver|port|hub))/;
+const DONGLE = /\b(?:dongles?|receivers?)\b|\b2\.4\s?g(?:hz)?\b/;
+const LEVEL = '(?:battery|batteries|levels?|percent|percentages?)';
+const NO_LEVEL = new RegExp(`\\b(?:no|without|missing)\\s+(?:(?:any|a|the|its)\\s+)?${LEVEL}\\b|${NOT}\\s+(?:(?:show|display|report|read|see|get|give|have|any|the|a|its|my|me)(?:s|ing|n)?\\s+){1,5}?${LEVEL}\\b`
+  + `|\\b${LEVEL}\\s+(?:[a-z]+\\s+){0,2}?(?:missing|blank|empty|unavailable|(?:[a-z]+\\s?)?${NOT}\\s+(?:be\\s+)?(?:show|display|appear|visible|available|reported|there)(?:s|n|ed|ing)?)\\b`);
+
 const topicOf = (category) => (Object.hasOwn(TOPICS, category) ? TOPICS[category] : 'other');
 const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}+]+/gu) ?? [];
 const clean = (text) => String(text ?? '').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const unique = (list) => [...new Set(list)];
+
+export function linkOf(text) {
+  const plain = String(text ?? '').slice(0, LONGEST_BODY).toLowerCase();
+  if (CABLE.test(plain)) return 'cable';
+  return DONGLE.test(plain) ? 'dongle' : null;
+}
 
 export function sections(body) {
   const out = {};
@@ -124,7 +136,8 @@ const key = (text) => words(text).filter((word) => !FILLER.has(word)).join(' ');
 
 export function namedModel(model, names) {
   const wanted = key(model);
-  return names.find(({ brand, name }) => !/\bseries\b/i.test(name) && wanted === key(name.startsWith(`${brand} `) ? name : `${brand} ${name}`)) ?? null;
+  const same = names.filter(({ brand, name }) => !/\bseries\b/i.test(name) && wanted === key(name.startsWith(`${brand} `) ? name : `${brand} ${name}`));
+  return same.find(({ windows }) => !windows) ?? same[0] ?? null;
 }
 
 export function namesNoModel(model, names) {
@@ -157,6 +170,7 @@ function nounIn(list) {
 export function symptoms(text, about = null) {
   const plain = String(text ?? '').slice(0, LONGEST_BODY).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^\S\n]+/g, ' ');
   const lost = new Set();
+  let gone = false;
   let latest = about;
   let from = 0;
   for (const match of plain.matchAll(LOSS)) {
@@ -165,11 +179,15 @@ export function symptoms(text, about = null) {
     const end = match.index + match[0].length;
     const after = nounIn(words(plain.slice(end, end + 60).split(CLAUSE_END)[0]).slice(0, 5));
     const subject = after ?? latest;
-    if (subject === 'device' || (subject !== 'strip' && DETECTS.test(match[0]))) lost.add('device');
-    else if (subject === 'strip') lost.add('strip');
+    if (subject === 'device' || (subject !== 'strip' && DETECTS.test(match[0]))) {
+      lost.add('device');
+      gone ||= !/^[^.!?;,\n]{0,30}\b(?:battery|levels?|percent(?:ages?)?)\b/.test(plain.slice(end, end + 60)) || DETECTS.test(match[0]);
+    } else if (subject === 'strip') lost.add('strip');
   }
   return {
     deviceLost: lost.has('device'),
+    levelLost: !gone && NO_LEVEL.test(plain),
+    link: linkOf(plain),
     stripLost: lost.has('strip'),
     deviceContext: DEVICE_CONTEXT.test(plain),
     layout: LAYOUT.test(plain),
@@ -182,9 +200,10 @@ const isPlaceholder = (title) => isGeneric(title) || Object.keys(TOPICS).some((t
 export function topicsOf(fields, title = '') {
   const chosen = topicOf(clean(fields.category));
   const written = clean(title);
-  const seen = symptoms([isPlaceholder(written) || written.startsWith(`Bug: ${HEADLINES.device}`) ? '' : written, fields.happened, fields.steps].filter(Boolean).join('.\n'), deviceName(fields.about) ? 'device' : null);
+  const seen = symptoms([isPlaceholder(written) || [HEADLINES.device, HEADLINES.link].some((headline) => written.startsWith(`Bug: ${headline}`)) ? '' : written, fields.happened, fields.steps].filter(Boolean).join('.\n'), deviceName(fields.about) ? 'device' : null);
   if (chosen === 'card' || chosen === 'crash') return [chosen];
   if (chosen === 'device') return seen.stripLost && !seen.deviceLost ? ['device', 'strip'] : ['device'];
+  if (seen.levelLost && seen.link && !seen.stripLost) return chosen === 'strip' ? ['link', 'strip'] : ['link'];
   if (seen.deviceLost) return seen.strip || seen.layout ? ['device', 'strip'] : ['device'];
   if (chosen !== 'strip') return chosen === 'other' && seen.stripLost ? ['strip'] : [chosen];
   return seen.deviceContext && !seen.stripLost && !seen.layout ? ['device', 'strip'] : ['strip'];
@@ -241,10 +260,11 @@ export function isOlder(text, latest) {
   return at >= 0 && mine[at] < newest[at];
 }
 
-const REPORT_STEPS = [
+const CONNECTED_BY = { cable: ' **with the USB cable**', dongle: ' **through its 2.4 GHz dongle**' };
+const reportSteps = (link) => [
   '**Send the support request from the app. It takes about a minute:**',
   '',
-  '1. Connect the device to this PC, turn it on and use it for a moment so that it is awake.',
+  `1. Connect the device to this PC${CONNECTED_BY[link] ?? ''}, turn it on and use it for a moment so that it is awake.`,
   "2. Right-click the WBBS tray icon or the taskbar indicator and open **Settings › Request support for a device**.",
   '3. Choose the device and what is wrong, press **Send**, then **Yes, send**. You can read the whole report first.',
   '',
@@ -253,7 +273,20 @@ const REPORT_STEPS = [
 
 const STRIP_HINT = 'The indicator needs free room between the app buttons and the tray, and it can be turned off for each display under **Settings › Displays**.';
 
+const LINK_NOTE = 'Over Bluetooth, WBBS shows the level that Windows knows. Over a **USB cable** or a **2.4 GHz dongle** it has to ask the device itself, and the two often have different `VID:PID`s. So a device can show its level over one connection and not over the other, and some devices send no level over USB at all.';
+
 const HINTS = {
+  link: [
+    LINK_NOTE,
+    '',
+    '**Please send the support request from the app while the level is missing:**',
+    '',
+    '1. Connect the device the way its level is missing, with the cable or through the dongle, and turn it on.',
+    '2. Right-click the WBBS tray icon or the taskbar indicator and open **WBBS › Settings › Request support for a device**.',
+    "3. Choose the device and **Battery percentage doesn't show**, press **Send**, then **Yes, send**. You can read the whole report first.",
+    '',
+    'A device that works only with a cable usually has no battery, so there is no level to show.',
+  ].join('\n'),
   device: [
     'This sounds like a device that WBBS loses or does not detect. **Please add these answers to the issue, unless they are already there:**',
     '',
@@ -286,24 +319,30 @@ export function plan(issue, devices, names) {
   if (kind === 'device-request') {
     ids = parseIds(`${fields.ids ?? ''}\n${fields.notes ?? ''}\n${fields.model ?? ''}`);
     const model = fields.model ?? '';
+    const link = linkOf(fields.connection);
+    const sent = /^yes\b/i.test(fields.sent ?? '');
     const support = supportOf(ids, model, devices, names);
+    const otherLink = support.windows === true && link !== null;
     if (namesNoModel(model, names) && support.status === 'unknown') missing.push('the brand and the exact model, as printed on the device or its box');
     if (fields.ids && !ids.length && /[0-9A-Fa-f]{4}\s*[:&_-]|VID|PID/i.test(fields.ids)) missing.push('a valid `VID:PID`, two groups of four characters such as `1A2B:3C4D`');
     if (support.status === 'known-unsupported') {
       status = 'status:known-unsupported';
       text.push(support.noBattery ? `**${support.model}** has no battery, so there is no level to show. WBBS leaves this device out on purpose, and no support request is needed. If you meant another device, please edit the issue and name that one.`
         : `**${support.model}** does not let WBBS read its battery level, so none can be shown. This is a limit of the device itself; see [Known limitations](${DOCS}/SUPPORTED_DEVICES.md#known-limitations).`);
-    } else if (support.status === 'supported') {
+    } else if (support.status === 'supported' && !otherLink) {
       status = 'status:supported';
       text.push(support.id ? `WBBS already has a reader for \`${support.id}\`.` : `**${support.model}** is on the [list of supported devices](${DOCS}/SUPPORTED_DEVICES.md)${support.windows ? ', over Bluetooth and through Windows' : ''}.`);
-      text.push(`Please update WBBS to ${devices.version} or later in the Microsoft Store, reconnect the device and wake it up. If the level is still missing or wrong, this is worth a closer look:`, '', ...REPORT_STEPS);
+      text.push(`Please update WBBS to ${devices.version} or later in the Microsoft Store, reconnect the device and wake it up. If the level is still missing or wrong, this is worth a closer look:`);
+      if (link === 'cable') text.push('', LINK_NOTE);
+      text.push('', ...reportSteps(link));
     } else {
       if (support.brandWide) text.push('WBBS already reads many devices with this maker ID, but this exact ID is not on the confirmed list.', '');
-      const sent = /^yes\b/i.test(fields.sent ?? '');
+      if (otherLink) text.push(`**${support.model}** is on the [list of supported devices](${DOCS}/SUPPORTED_DEVICES.md) only over Bluetooth, where Windows shows its level. Over ${link === 'cable' ? 'a USB cable' : 'a 2.4 GHz dongle'} it needs a reader of its own.`, '');
       if (missing.length) status = 'status:needs-info';
       else if (!sent) status = 'status:needs-in-app-report';
-      if (sent) text.push('Thanks for sending the support request from the app. It is matched with this issue by brand, model and `VID:PID`, so please keep them up to date here.');
-      else text.push('This device is not on the supported list yet. A new reader needs the technical answers of the device, and only the app can collect them.', '', ...REPORT_STEPS);
+      if (sent) text.push('Thanks for sending the support request from the app. It is matched with this issue by brand, model and `VID:PID`, so please keep them up to date here.',
+        ...(link ? ['', `If the device was connected in another way when you sent it, please send one more request while it is connected${CONNECTED_BY[link]}.`] : []));
+      else text.push(`${otherLink ? '' : 'This device is not on the supported list yet. '}A new reader needs the technical answers of the device, and only the app can collect them.`, '', ...reportSteps(link));
     }
   } else if (kind === 'bug') {
     if (!versionOf(fields.version)) missing.push('the WBBS version, shown in the top right corner of the menu');
@@ -319,6 +358,8 @@ export function plan(issue, devices, names) {
     if ((fields.question ?? '').length < 15) missing.push('your question, in a full sentence');
     text.push('These pages answer most questions:', '', `- [Get started](${DOCS}/README.md#get-started) and [FAQ](${DOCS}/README.md#faq)`, `- [Supported devices](${DOCS}/SUPPORTED_DEVICES.md)`, `- [Privacy](${DOCS}/PRIVACY.md)`, '',
       'A quiet `zZz` next to a level means that the device sleeps and the level is the last known one. A device without any level is helped fastest by **Settings › Request support for a device** in the app.');
+    const asked = symptoms(fields.question);
+    if (asked.link && (asked.levelLost || /\b(?:tri-?mode|battery|levels?|percent(?:age)?)\b/i.test(fields.question))) text.push('', LINK_NOTE);
     if (missing.length) status = 'status:needs-info';
   }
   return {

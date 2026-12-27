@@ -1,4 +1,4 @@
-https://github.com/user-attachments/assets/8d2b3bed-256c-4de2-8080-b86c0f405709
+https://github.com/user-attachments/assets/51bb126c-b611-4596-a667-ea7ced6d7fe0
 
 <p align="center">
   <b>The battery level of your wireless and Bluetooth mouse, keyboard, headset and controller, always visible on the Windows taskbar.</b>

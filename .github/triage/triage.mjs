@@ -46,6 +46,30 @@ const GENERIC = new Set(('a an and app audio battery bluetooth broken brand bug 
   'please pls problem question receiver remote report request s setup show speaker support supported t taskbar test the this to unknown unsupported usb wbbs what why wireless with work working wrong add').split(' '));
 const FILLER = new Set(['wireless', 'mouse', 'keyboard', 'headset', 'headphones', 'earbuds', 'controller', 'gaming', 'lightspeed', 'bluetooth', 'usb', 'dongle', 'receiver', 'the', 'my']);
 
+export const TOPICS = {
+  'Device not detected or disappears': 'device',
+  'Battery reading wrong': 'battery',
+  'Taskbar strip layout, overlap or multi-monitor': 'strip',
+  'Taskbar strip': 'strip',
+  'Notification or card': 'card',
+  'Crash or startup': 'crash',
+  Other: 'other',
+};
+const HEADLINES = { device: 'Device not detected or disappears', strip: 'Taskbar strip layout, overlap or multi-monitor' };
+const NO_NAME = new Set(['n', 'na', 'none', 'nothing', 'any', 'all', 'every', 'yes', 'and', 'or', 'over', 'via', 'connected', '2', '4', 'ghz', '4ghz', '5ghz']);
+
+const DEVICE_NOUN = /^(?:devices?|keyboards?|mouse|mouses|mice|trackballs?|touchpads?|headsets?|headphones?|earphones?|earbuds?|buds|airpods|controllers?|gamepads?|joysticks?|speakers?|microphones?|mics?|pens?|stylus|remotes?|dongles?|receivers?)$/;
+const STRIP_NOUN = /^(?:strips?|indicators?|taskbars?|widgets?|overlays?|tray)$/;
+const OTHER_NOUN = /^(?:wbbs|apps?|software|programs?|menus?|windows?|sounds?|notifications?|cards?|clocks?|buttons?|icons?)$/;
+const CLAUSE_END = /[.!?;,\n]|\b(?:after|when|while|since|if|until|unless|because|and|but|or|on|in|from|by|as|at|with|then)\b/;
+const NOT = "(?:not|n't|never|cannot|cant|dont|doesnt|didnt|isnt|wont|no longer|stops?|stopped|fails? to|failed to)";
+const DETECTION = 'detect(?:s|ed|ing)?|recogni[sz](?:e|es|ed|ing)';
+const LOSS = new RegExp(`\\b(?:disappear(?:s|ed|ing)?|vanish(?:es|ed|ing)?|missing|gone|undetected|unrecogni[sz]ed)\\b|${NOT}\\s+(?:[a-z]+\\s+){0,2}?(?:${DETECTION}|find(?:s|ing)?|found|see(?:s|ing|n)?|show(?:s|n|ing|ed)?|list(?:s|ed|ing)?|display(?:s|ed|ing)?|appear(?:s|ed|ing)?|visible)\\b`, 'g');
+const DETECTS = new RegExp(`(?:${DETECTION}|undetected|unrecogni[sz]ed)$`);
+const DEVICE_CONTEXT = /\b(?:sleep(?:s|ing)?|asleep|slept|idle|idling|standby|hibernat\w*|wak(?:e|es|ing|en|ens)|woke|re-?connect(?:s|ed|ing|ion)?|dongles?|receivers?|bluetooth|ports?)\b|\b2\.4\s?ghz\b/;
+const LAYOUT = /\b(?:overlap(?:s|ped|ping)?|cover(?:s|ed|ing)?|clocks?|monitors?|behind|cut off|align(?:s|ed|ment)?|positions?|positioned|flicker(?:s|ed|ing)?|jump(?:s|ed|ing)?|wrong place|full-?\s?screen)\b|\b(?:second|2nd|third|other|external|main|primary|extended|both|each|every|multiple|multi|two|three|dual)[- ](?:displays?|screens?)\b/;
+
+const topicOf = (category) => (Object.hasOwn(TOPICS, category) ? TOPICS[category] : 'other');
 const words = (text) => text.toLowerCase().match(/[\p{L}\p{N}+]+/gu) ?? [];
 const clean = (text) => String(text ?? '').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const unique = (list) => [...new Set(list)];
@@ -121,6 +145,67 @@ const labelNames = (issue) => (issue.labels ?? []).map((label) => (typeof label 
 const isGeneric = (title) => words(title).every((word) => GENERIC.has(word));
 const cut = (text, most) => (text.length > most ? `${text.slice(0, most - 1).trimEnd()}…` : text);
 
+function nounIn(list) {
+  for (const word of list) {
+    if (DEVICE_NOUN.test(word)) return 'device';
+    if (STRIP_NOUN.test(word)) return 'strip';
+    if (OTHER_NOUN.test(word)) return 'other';
+  }
+  return null;
+}
+
+export function symptoms(text, about = null) {
+  const plain = String(text ?? '').slice(0, LONGEST_BODY).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^\S\n]+/g, ' ');
+  const lost = new Set();
+  let latest = about;
+  let from = 0;
+  for (const match of plain.matchAll(LOSS)) {
+    latest = nounIn(words(plain.slice(from, match.index)).reverse()) ?? latest;
+    from = match.index;
+    const end = match.index + match[0].length;
+    const after = nounIn(words(plain.slice(end, end + 60).split(CLAUSE_END)[0]).slice(0, 5));
+    const subject = after ?? latest;
+    if (subject === 'device' || (subject !== 'strip' && DETECTS.test(match[0]))) lost.add('device');
+    else if (subject === 'strip') lost.add('strip');
+  }
+  return {
+    deviceLost: lost.has('device'),
+    stripLost: lost.has('strip'),
+    deviceContext: DEVICE_CONTEXT.test(plain),
+    layout: LAYOUT.test(plain),
+    strip: words(plain).some((word) => STRIP_NOUN.test(word)),
+  };
+}
+
+const isPlaceholder = (title) => isGeneric(title) || Object.keys(TOPICS).some((topic) => title === `Bug: ${topic}`);
+
+export function topicsOf(fields, title = '') {
+  const chosen = topicOf(clean(fields.category));
+  const written = clean(title);
+  const seen = symptoms([isPlaceholder(written) || written.startsWith(`Bug: ${HEADLINES.device}`) ? '' : written, fields.happened, fields.steps].filter(Boolean).join('.\n'), deviceName(fields.about) ? 'device' : null);
+  if (chosen === 'card' || chosen === 'crash') return [chosen];
+  if (chosen === 'device') return seen.stripLost && !seen.deviceLost ? ['device', 'strip'] : ['device'];
+  if (seen.deviceLost) return seen.strip || seen.layout ? ['device', 'strip'] : ['device'];
+  if (chosen !== 'strip') return chosen === 'other' && seen.stripLost ? ['strip'] : [chosen];
+  return seen.deviceContext && !seen.stripLost && !seen.layout ? ['device', 'strip'] : ['strip'];
+}
+
+function deviceName(text) {
+  const name = clean(text);
+  return words(name).some((word) => /[\p{L}\p{N}]/u.test(word) && !GENERIC.has(word) && !NO_NAME.has(word)) ? cut(name, 60) : '';
+}
+
+function bugTitle(fields) {
+  const [topic] = topicsOf(fields);
+  const category = clean(fields.category);
+  const happened = clean(fields.happened);
+  const headline = topic === topicOf(category) ? category : HEADLINES[topic];
+  const text = topic === 'other' && happened.length >= 15 ? cut(happened, 80) : headline;
+  const name = deviceName(fields.about);
+  if (!text) return name ? `Bug: ${name}` : '';
+  return `Bug: ${text}${name && !text.toLowerCase().includes(name.toLowerCase()) ? ` (${name})` : ''}`;
+}
+
 export function normalizeTitle(kind, title, fields, id) {
   let text = clean(title);
   if (kind === 'device-request') {
@@ -130,10 +215,10 @@ export function normalizeTitle(kind, title, fields, id) {
     if (isGeneric(text)) text = named && !isGeneric(named) ? `Device support: ${named}` : 'Device support: model missing';
     return id ? `${cut(text, LONGEST_TITLE - 12)} (${id})` : cut(text, LONGEST_TITLE);
   }
+  if (kind === 'bug') return cut(isPlaceholder(text) ? bugTitle(fields) || text || 'Bug' : text, LONGEST_TITLE);
   if (!isGeneric(text)) return cut(text, LONGEST_TITLE);
-  const topic = clean(kind === 'bug' ? fields.category : fields.question);
-  const prefix = kind === 'bug' ? 'Bug' : 'Question';
-  return cut(topic ? `${prefix}: ${topic}` : text || prefix, LONGEST_TITLE);
+  const topic = clean(fields.question);
+  return cut(topic ? `Question: ${topic}` : text || 'Question', LONGEST_TITLE);
 }
 
 export function supportOf(ids, model, devices, names) {
@@ -166,11 +251,28 @@ const REPORT_STEPS = [
   'Afterwards edit this issue and set "Did you already send a support request from the app?" to **Yes**.',
 ];
 
+const STRIP_HINT = 'The indicator needs free room between the app buttons and the tray, and it can be turned off for each display under **Settings › Displays**.';
+
 const HINTS = {
-  'Taskbar strip': `The indicator needs free room between the app buttons and the tray, and it can be turned off for each display under **Settings › Displays**.`,
-  'Battery reading wrong': 'Some devices report only rough steps, so small differences to the maker\'s software are normal. If the level stays wrong, **Settings › Request support for a device** sends the readings that are needed to correct it.',
-  'Notification or card': 'Cards wait while Do Not Disturb is on. The levels, sounds and the charge complete alert are under **Settings › Alerts**.',
-  'Crash or startup': 'The newest file from the `crashes` folder helps the most. The form tells you where it is. Please remove personal names before you attach it.',
+  device: [
+    'This sounds like a device that WBBS loses or does not detect. **Please add these answers to the issue, unless they are already there:**',
+    '',
+    '1. Was the device connected over **Bluetooth**, through a **2.4 GHz USB dongle** or with a cable when it was missing?',
+    '2. Does it disappear after it was **idle or asleep**, or **while you use it**?',
+    '3. Does it come back when you press a key or move it, or only after you restart WBBS or use another USB port?',
+    '',
+    '**Then send the support request from the app, best while the problem is there:**',
+    '',
+    '1. Leave the device or its dongle connected.',
+    '2. Right-click the WBBS tray icon or the taskbar indicator and open **WBBS › Settings › Request support for a device**.',
+    '3. Choose the device and **Device disappears intermittently** or the problem that fits, press **Send**, then **Yes, send**. You can read the whole report first.',
+    '',
+    'The report holds the exact `VID:PID` and the last battery reads of the device with their times. They show where the connection was lost.',
+  ].join('\n'),
+  strip: STRIP_HINT,
+  battery: 'Some devices report only rough steps, so small differences to the maker\'s software are normal. If the level stays wrong, **Settings › Request support for a device** sends the readings that are needed to correct it.',
+  card: 'Cards wait while Do Not Disturb is on. The levels, sounds and the charge complete alert are under **Settings › Alerts**.',
+  crash: 'The newest file from the `crashes` folder helps the most. The form tells you where it is. Please remove personal names before you attach it.',
 };
 
 export function plan(issue, devices, names) {
@@ -209,7 +311,9 @@ export function plan(issue, devices, names) {
     if ((fields.happened ?? '').length < 15) missing.push('what happened and what you expected instead');
     if ((fields.steps ?? '').length < 5) missing.push('the steps that lead to the problem');
     if (isOlder(fields.version, devices.version)) text.push(`Version ${versionOf(fields.version).join('.')} is not the latest one. Please update to ${devices.version} in the Microsoft Store and check whether the problem is still there.`, '');
-    if (HINTS[fields.category]) text.push(HINTS[fields.category]);
+    const [topic, second] = topicsOf(fields, issue.title);
+    if (HINTS[topic]) text.push(HINTS[topic]);
+    if (second === 'strip') text.push('', `*Only if the whole indicator is missing or in the wrong place:* ${STRIP_HINT}`);
     if (missing.length) status = 'status:needs-info';
   } else {
     if ((fields.question ?? '').length < 15) missing.push('your question, in a full sentence');

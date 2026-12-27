@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Wireless & Bluetooth Battery Status** ("the app"), published by Enes Özer (publishing as oz3R), who is responsible for the data described here (the controller)
-Applies to releases from version 1.0.3 onward (updated for version 1.1.4, terms version 11).
+Applies to releases from version 1.0.3 onward (updated for version 1.1.5, terms version 11).
 
 ## Summary
 
@@ -69,8 +69,8 @@ Whatever version you use, the data described in this policy is **never sold**, *
 
 ## 4. Your choices
 
-- **Local diagnostics:** clear **Save diagnostics on this PC** under **Settings › Data**. The app then deletes the local inventory, crash reports and `error.log`, stops writing them, and stops the daily summaries.
-- **Optional sharing:** turn **Send pseudonymous statistics (optional)** and **Send diagnostic summaries (optional)** on or off independently under **Settings › Data**. Turning an option off stops its requests immediately and removes its pending reports, random IDs and keys from your PC. For active use, the app also asks the server to delete its record.
+- **Local diagnostics:** clear **Local diagnostics** (**Save diagnostics on this PC** up to version 1.1.4) under **Settings › Data**. The app then deletes the local inventory, crash reports and `error.log`, stops writing them, and stops the daily summaries.
+- **Optional sharing:** turn **Share usage statistics** and **Share diagnostics** (**Send pseudonymous statistics (optional)** and **Send diagnostic summaries (optional)** up to version 1.1.4) on or off independently under **Settings › Data**. Turning an option off stops its requests immediately and removes its pending reports, random IDs and keys from your PC. For active use, the app also asks the server to delete its record.
 - **When you are asked again:** Sharing is asked again only when the kind of data, its purpose or the category of its recipients changes. Other changes to the terms, such as contact details, wording or a different provider of the same category, keep your choice.
 - **Support requests:** nothing is sent unless you confirm that single request.
 - **Delete everything on your PC:** uninstall the app in **Settings › Apps**. For versions 1.0.2 and earlier downloaded from GitHub, run `WirelessBatteryStatus.exe --uninstall`, or delete the folder `%LOCALAPPDATA%\Wireless Battery Status\`.
@@ -79,14 +79,14 @@ Whatever version you use, the data described in this policy is **never sold**, *
 
 ### With optional statistics on
 
-- **Device health,** when a device is first seen or its state changes, and otherwise at most once a week: the public USB or Bluetooth vendor and product ID (or a hash of the name the device reports for itself; for an unknown device also its model name, with personal parts removed first), its type, connection and reader, the receiver it is connected to, a device icon you chose as a fixed category, whether it could be read, was charging, and whether the level was rising, falling or stable, the battery fields it declares, and up to 5 changes of that outcome in the last year, each with its day. For a failed read also up to 8 short technical notes; from version 1.1.4 such a note can hold the first two bytes of up to 3 answers received on a manufacturer-specific interface, which name the kind of answer. The battery percentage is never included.
+- **Device health,** when a device is first seen or its state changes, and otherwise at most once a week: the public USB or Bluetooth vendor and product ID (or a hash of the name the device reports for itself; for an unknown device also its model name, with personal parts removed first), its type, connection and reader, the receiver it is connected to, a device icon you chose as a fixed category, whether it could be read, was charging, and whether the level was rising, falling or stable, the battery fields it declares, and up to 5 changes of that outcome in the last year, each with its day. It also holds health counters: the number of failed reads, the day of the last one, on how many days of a week the device was seen, could be read and failed, and the first app version that recorded this model. For a failed read also up to 8 short technical notes; from version 1.1.4 such a note can hold the first two bytes of up to 3 answers received on a manufacturer-specific interface, which name the kind of answer. The battery percentage is never included.
 - **Technical samples:** for each device model and app version a few installations send the interface codes and report sizes of the device, without any device replies.
 - **Weekly reports:** counts of device types, battery and charging outcomes, crashes, reader failures and failed deliveries, and grouped display and taskbar data (number of monitors, ranges of width, scaling and thickness, placement result). A report that could not be sent is retried for up to 14 days. No exact values, coordinates, monitor identifiers or screenshots.
 - **Active use (`presence_id`),** at most once per UTC day: app version, app language, distribution channel and Windows generation, under a random ID used for nothing else. The server stores only a one-way hash of it, with the first day, the time of the last message and a yes-or-no mark for each of the last 34 days. It cannot be matched with the other records. When you turn statistics off, the app asks the server to delete the record; otherwise it is deleted after 33 days without activity. Daily totals contain no ID and are kept.
 
 ### With optional diagnostic summaries on
 
-At most one summary per UTC day, up to 12,000 bytes: app version and Windows build, read counters for up to 20 supported and 20 unsupported USB IDs, screen sizes and scaling, the last taskbar placement result, the number of local crash reports, up to eight scrubbed crash sites (error type, place in the app and the app's own name of the part that failed, with paths removed), and counts of fixed error categories. From version 1.1.4 also, if there was something to count, places in the app's source code where an error was caught (without its message), tasks that failed, readers that stopped answering, and records that a server could not take. No device names, file paths, log messages or raw crash contents.
+At most one summary per UTC day, up to 12,000 bytes: app version and Windows build, read counters for up to 20 supported and 20 unsupported USB IDs, screen sizes and scaling, the last taskbar placement result, the number of local crash reports, up to eight scrubbed crash sites (error type, place in the app and the app's own name of the part that failed, with paths removed), and counts of fixed error categories. For a crash inside a module (a DLL or program file loaded into the app, from Windows, a driver or another program), the place is the file name of that module and the position in it, for example `combase.dll+0x1A2B`, never its folder. From version 1.1.4 also, if there was something to count, places in the app's source code where an error was caught (without its message), tasks that failed, readers that stopped answering, and records that a server could not take. No device names, file paths, log messages or raw crash contents.
 
 ### A device support report, only when you confirm it
 
@@ -94,6 +94,7 @@ Open **Settings › Request support for a device**, select a device and the prob
 
 - app version, Windows build, build channel and the day; device type, connection, transport, brand and model, and the problems you picked. For Bluetooth the name the device reported for itself is used, never a name you or Windows gave it. If you type a brand or model, enter no personal name; parts such as "Anna's" are removed
 - the device's interfaces, report layout, declared battery fields, product and manufacturer names and release number, and whether Windows reports a battery level for it
+- from version 1.1.5, if the app knows the same device through more than one connection (receiver, cable or Bluetooth): for up to four of the other connections (`also`) the type of connection, whether it is connected, and its USB or Bluetooth product ID; for a USB connection also its product name and, while it is connected, its interfaces, declared battery fields and release number. The app decides by name and model that two connections belong to one device
 - for a connected USB device: up to 32 feature reports (the first 64 bytes of each; for Razer devices only the first 9, so that no serial number is included) and up to 16 input reports that the device sends within 3 seconds on manufacturer-specific interfaces only. Keyboard, mouse and touch input is never read
 - the last up to 20 battery reads of this device (result, response time and the first 32 bytes of the answer; for the usual Razer protocol only the header and the battery bytes)
 - what the app knows about the device: how it is supported (`support`), its last read outcome (`health_state`, `health_error`) and, for a Logitech receiver, whether a device answered on each pairing place (`slots`)
@@ -116,7 +117,7 @@ Versions 1.1.0 to 1.1.3 send the same kinds of records under random account IDs.
 
 - The developer keeps the pseudonymous technical records for product development, device compatibility and app stability, for at most **24 months** after they were received. On the servers of the providers they are cleaned up when needed, often within days after a verified copy exists.
 - The archive is a private database on the developer's own PC, with daily and monthly backups there or on another drive of the developer. A backup can hold a deleted record for up to 12 more months. Only the developer can read them, and they are not shared.
-- Active-use records are deleted when you turn the statistics off or after 33 days without activity. Statistics that identify no installation are kept indefinitely.
+- When you turn the statistics off, the app asks the server once to delete its active-use record. If that request does not reach the server, the record is deleted after 33 days without activity. Statistics that identify no installation are kept indefinitely.
 
 ### Your rights, legal basis and requests about data (GDPR / KVKK)
 

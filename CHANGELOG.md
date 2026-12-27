@@ -1,5 +1,53 @@
 # Changelog
 
+## 1.1.5 (2026-12-26)
+
+### Menu
+- The Settings menu has its own icons, drawn in one style and in the color of the menu text. The notification sound has a melody icon.
+- Many texts of the Settings menu are shorter.
+- In Arabic the menus and the **Request support for a device** window read from right to left: the icons and check marks are on the right, and submenus open to the left.
+- The header folds smoothly from the full app name to `WBBS` while a submenu is open, and back.
+- Fixed: a very short tap outside the menu did not always close it.
+- A mouse button that clicks twice by accident no longer closes the menu right after it opened, or opens it again right after it closed.
+- Fixed: a click on the tray icon while the menu is open closes the menu instead of opening it again.
+
+### Charging
+- A single missed answer no longer clears the charging mark and the level of a device on the cable.
+- The charge complete alert comes once per charge. It comes again only after the battery was used.
+- Fixed: a device that is already full when it is connected no longer causes a charge complete alert.
+- Flydigi controllers that report a finished charge now cause the charge complete alert.
+
+### Taskbar
+- The indicator follows the system tray at once and without flicker when an icon, a badge or the Do Not Disturb bell appears or disappears.
+- Fixed: the indicator could stand in the wrong place after a full-screen app was closed.
+- The place of the indicator is correct on more combinations of resolution, display scale and several monitors. Without enough room it hides instead of covering the tray, and returns as soon as there is room again.
+
+### Support requests
+- The **Request support for a device** window has a new design. Devices stand in four groups: active with a battery, offline with a battery, battery not confirmed, and without a battery.
+- A device that is known through more than one connection (receiver, cable or Bluetooth) is listed once.
+- The device list scrolls smoothly with the wheel, like a web page.
+- The problems are chosen in a compact grid of two columns and four rows. The field for the expected level appears only when the battery percentage is wrong. The field for the product model is always there for a USB device, and for a Bluetooth device only when it is needed.
+- Back in the report view returns to the confirmation. **No** there returns to the problem selection.
+- Fixed: the message at the top of the window that says what happened to a request was cut off in most languages. It is now shown in full.
+- Fixed: a second request was dropped without a word while the first one was still being prepared or sent. The app now says so.
+- A request that the service refuses is explained in words instead of a code, also when a saved request is refused later.
+- Fixed: a corrected product name of a Bluetooth device replaced the detected name while the window was open.
+- On small screens the window is wider where needed, so that two-line problem texts are not cut off.
+
+### Devices
+- JBL Quantum headsets with the IDs `0ECB:206B` and `0ECB:2115` are now asked for their level. Earlier versions did not recognize their battery interface. No level has been confirmed on these models yet.
+- The IO Aurora Pro 8K mouse receiver (`3554:FB40`) shares its ID with a keyboard receiver. The app now tells them apart and reads the mouse as a mouse. This has not been confirmed on the device yet.
+- HyperX Cloud III: a level that the headset has not confirmed for 15 minutes is no longer shown.
+- Fixed: a wireless keyboard that fell asleep could stay missing after a key press until the app was restarted or the receiver was moved to another USB port.
+- Fixed: a device that was unplugged and connected again quickly could stay missing for up to 10 minutes.
+- Fixed: 2.4 GHz mouse receivers with the vendor ID `1EA7` could show 0% while the mouse had not reported a level yet.
+- The keyboard ID `258A:0150` is no longer read, because no device with this ID ever answered.
+
+### Store updates and diagnostics
+- The Store version handles update checks and finished update operations more carefully, as a precaution against rare crashes in the Windows update service. A crash report names the update step that was running.
+- After an update the new version waits up to 3 minutes for the old one to close (before: 15 seconds), and the local log says so when it takes long.
+- Diagnostics say more about Razer devices that send an unexpected answer and Bluetooth Xbox controllers without a level. They contain no serial numbers or device names from these answers.
+
 ## 1.1.4 (2026-12-25)
 
 ### Notification sounds
